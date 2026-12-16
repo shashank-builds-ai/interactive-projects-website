@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Three AI Systems, Running Live — Shashank Narayandas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf8f2;--paper:#fffdf8;--navy:#101c33;--navy2:#16263f;--char:#2b2f36;--stone:#6f6a5e;--line:#e3ddd0;--gold:#b08a3c;--gold2:#d9b96a;--ok:#2e7d4f;--bad:#b3402e;--warn:#b4761b;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--char);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.08;margin:0}
+a{color:var(--navy)} button{font:inherit;cursor:pointer;min-height:2.6rem}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#2a3f63 0,transparent 60%),radial-gradient(700px 420px at -10% 110%,#3a2f16 0,transparent 55%),var(--navy);color:#f3efe4;overflow:hidden;position:relative}
+.hero .wrap{padding:64px 20px 54px;position:relative;z-index:2}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4.3rem);max-width:14ch}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p.lede{max-width:62ch;color:#cfd6e4;font-size:1.08rem;margin:20px 0 28px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--gold2)}
+.heroStats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stat{border:1px solid #ffffff2e;border-radius:14px;padding:12px 18px;background:#ffffff0d}
+.stat b{display:block;font-size:1.5rem;color:#fff;font-family:Fraunces,serif}
+.stat span{font-size:.8rem;color:#aeb9cf}
+.nodes{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.nav a{text-decoration:none;border:1px solid #ffffff40;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.25s}
+.nav a:hover{background:var(--gold);border-color:var(--gold);color:#14100a}
+.note{font-size:.85rem;color:#9fb0ca;margin-top:22px;max-width:70ch}
+section.project{padding:72px 0 30px}
+.projHead{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-bottom:8px}
+.projHead h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+.num{font-family:Fraunces,serif;color:var(--gold);font-size:1.1rem;font-weight:650}
+.sub{color:var(--stone);max-width:72ch;margin:10px 0 22px}
+.repoBtn{display:inline-flex;gap:8px;align-items:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;white-space:nowrap}
+.repoBtn:hover{background:var(--navy2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 13px;font-size:.82rem;font-weight:600;color:var(--navy)}
+.chip.gold{border-color:var(--gold);color:#7d5f22;background:#f7efdb}
+.demo{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 50px -30px #101c3340;overflow:hidden}
+.demoBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#e8ecf4;padding:14px 20px}
+.demoBar .t{font-weight:700}.demoBar .sim{font-size:.78rem;color:#aeb9cf}
+.controls{display:flex;flex-wrap:wrap;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line);background:#fbf8ef;align-items:center}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--navy2)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#181205}.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.danger{background:var(--bad)} .btn.ok{background:var(--ok)}
+input[type=text],textarea{font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--char);min-height:2.6rem}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+label{font-weight:600;font-size:.9rem;color:var(--navy)}
+.switch{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.92rem;cursor:pointer}
+.switch input{width:44px;height:24px;appearance:none;background:#c9c2b2;border-radius:999px;position:relative;cursor:pointer;transition:.25s;flex:none}
+.switch input:checked{background:var(--bad)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
+.switch input:checked::after{left:23px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);padding:26px 20px 8px}
+.node{text-align:center;position:relative;padding:0 6px}
+.node .dot{width:58px;height:58px;margin:0 auto;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:1.35rem;transition:.4s;position:relative;z-index:2}
+.node::before{content:"";position:absolute;top:29px;left:-50%;width:100%;height:2px;background:var(--line);z-index:1}
+.node:first-child::before{display:none}
+.node.active .dot{border-color:var(--gold);box-shadow:0 0 0 6px #b08a3c26;transform:scale(1.1)}
+.node.done .dot{border-color:var(--ok);background:#eaf4ee}
+.node.wait .dot{border-color:var(--warn);background:#fbf1de;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #b4761b22}}
+.node b{display:block;margin-top:9px;color:var(--navy);font-size:.92rem}
+.node span{font-size:.76rem;color:var(--stone);display:block}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr}
+.panel{padding:20px}
+.panel+.panel{border-left:1px solid var(--line)}
+.panel h3{font-size:1.05rem;margin-bottom:12px;font-family:"Public Sans";font-weight:700}
+.log{background:var(--navy);color:#d7e0ef;border-radius:14px;padding:16px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;min-height:230px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.log .g{color:var(--gold2)} .log .ok{color:#7fd6a4} .log .bad{color:#ff9c8a} .log .dim{color:#8494b3}
+.mem{border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:9px;background:#fff;font-size:.9rem}
+.mem .score{float:right;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--gold);font-weight:600}
+.approval{display:none;margin:0 20px 20px;border:2px solid var(--warn);background:#fdf6e7;border-radius:14px;padding:18px}
+.approval.show{display:block;animation:rise .45s ease}
+.approval h3{font-family:"Public Sans";font-size:1rem}
+.approval .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.approval textarea{width:100%;margin-top:10px;display:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:20px}
+.meter{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.meter b{color:var(--navy);font-size:.85rem;display:block}
+.meter .big{font-family:Fraunces,serif;font-size:1.55rem;color:var(--navy)}
+.bar{height:10px;background:#ece6d8;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s ease}
+.bar i.low{background:var(--bad)}
+.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:.76rem;font-weight:700}
+.pill.closed{background:#eaf4ee;color:var(--ok)} .pill.open{background:#fbeae6;color:var(--bad)} .pill.half{background:#fbf1de;color:var(--warn)}
+.tokens{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.tokens i{width:22px;height:22px;border-radius:50%;background:var(--navy);transition:.3s}
+.tokens i.empty{background:#e6e0d0;transform:scale(.8)}
+.rankGrid{display:grid;grid-template-columns:1fr 1fr 1fr}
+.rank{padding:18px 20px}
+.rank+.rank{border-left:1px solid var(--line)}
+.rank h3{font-family:"Public Sans";font-size:.95rem;margin-bottom:4px}
+.rank p.hint{font-size:.8rem;color:var(--stone);margin:0 0 12px}
+.hit{border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-bottom:8px;background:#fff;font-size:.84rem;animation:rise .4s ease}
+.hit b{color:var(--navy)} .hit .s{float:right;font-family:"IBM Plex Mono",monospace;color:var(--gold);font-weight:600;font-size:.78rem}
+.hit small{color:var(--stone);display:block}
+.answer{margin:0 20px 20px;border:1.5px solid var(--gold);background:#fdfaf2;border-radius:14px;padding:18px;display:none}
+.answer.show{display:block;animation:rise .45s ease}
+.answer.refused{border-color:var(--bad);background:#fdf3f1}
+.answer mark{background:#f3dfae;padding:0 3px;border-radius:4px}
+.cite{font-size:.85rem;color:var(--stone);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.verify{font-weight:700;color:var(--ok);font-size:.88rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 10px}
+.howCard{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.howCard h3{font-size:1.12rem;margin-bottom:8px}
+.howCard p{margin:0;color:var(--stone);font-size:.94rem}
+.runIt{background:var(--navy);color:#d7e0ef;border-radius:var(--radius);padding:22px;margin:18px 0 8px}
+.runIt code{font-family:"IBM Plex Mono",monospace;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
+.runIt b{color:#fff}
+footer{background:var(--navy);color:#aeb9cf;margin-top:80px;padding:48px 0}
+footer h2{color:#fff;font-size:1.8rem;margin-bottom:10px}
+footer a{color:var(--gold2)}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+@media(max-width:860px){.grid2,.rankGrid,.how{grid-template-columns:1fr}.panel+.panel,.rank+.rank{border-left:0;border-top:1px solid var(--line)}.meters{grid-template-columns:1fr 1fr}.flow{padding:20px 6px 4px}.node .dot{width:44px;height:44px;font-size:1.05rem}.node::before{top:22px}.node b{font-size:.74rem}.node span{display:none}.projHead{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<svg class="nodes" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><g stroke="#b08a3c" stroke-width="1" opacity=".55"><path d="M80 420 L320 240 L560 340 L820 150 L1100 260" fill="none"/><path d="M320 240 L520 90 L820 150" fill="none"/><path d="M560 340 L760 430 L1100 260" fill="none"/></g><g fill="#d9b96a"><circle cx="80" cy="420" r="5"/><circle cx="320" cy="240" r="7"/><circle cx="560" cy="340" r="5"/><circle cx="820" cy="150" r="8"/><circle cx="1100" cy="260" r="5"/><circle cx="520" cy="90" r="4"/><circle cx="760" cy="430" r="4"/></g></svg>
+<div class="wrap">
+<p class="eyebrow">Shashank Narayandas · Data &amp; ML Engineer</p>
+<h1>Three AI systems. <em>Press run</em> and watch them work.</h1>
+<p class="lede">I built these three projects from scratch in Python — a multi-agent orchestrator, an LLM gateway with fallback routing, and a hybrid-search RAG pipeline. Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
+<nav class="nav">
+<a href="#agent">1 · Agent Orchestration</a>
+<a href="#gateway">2 · LLM Gateway</a>
+<a href="#rag">3 · RAG Hybrid Search</a>
+</nav>
+<div class="heroStats">
+<div class="stat"><b>135</b><span>tests passing across the 3 repos</span></div>
+<div class="stat"><b>0</b><span>paid API keys needed to run them</span></div>
+<div class="stat"><b>100%</b><span>original code, written from scratch</span></div>
+</div>
+<p class="note">Honesty note: the demos on this page are interactive simulations of the Python systems, running in your browser with sample data — not the live backends. The real code, tests, and Dockerfiles are in the linked GitHub repos.</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="project reveal" id="agent">
+<div class="projHead"><div><span class="num">Project 01</span><h2>Agent Orchestration System</h2></div>
+<a class="repoBtn" href="https://github.com/shashankvardhan170300-dotcom/agent-orchestration-system" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">A supervisor plans a goal and delegates to specialist agents — researcher, analyst, writer. Agents call schema-validated, allow-listed tools; memory persists in SQLite with TF-IDF recall; and any write step <b>pauses for a human</b> to approve, reject, or edit before it runs. Try it: run the task, then make the approval decision yourself.</p>
+<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">Pure Python · zero runtime dependencies</span><span class="chip">SQLite memory + audit trail</span><span class="chip">Human-in-the-loop state machine</span></div>
+
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — run a task end to end</span><span class="sim">Browser simulation · sample data</span></div>
+<div class="controls">
+<label for="goal">Goal</label>
+<input type="text" id="goal" style="flex:1;min-width:220px" value="Recall the invoice dashboard late-payment decision, compute 1250 * 0.08, and save a note with the summary"/>
+<button class="btn gold" id="runAgent">Run task</button>
+<button class="btn ghost" id="resetAgent">Reset</button>
+</div>
+<div class="flow" id="flow">
+<div class="node" data-n="supervisor"><div class="dot">🧭</div><b>Supervisor</b><span>plans &amp; delegates</span></div>
+<div class="node" data-n="researcher"><div class="dot">🔎</div><b>Researcher</b><span>memory_search tool</span></div>
+<div class="node" data-n="analyst"><div class="dot">🧮</div><b>Analyst</b><span>calculator tool</span></div>
+<div class="node" data-n="writer"><div class="dot">✍️</div><b>Writer</b><span>drafts summary</span></div>
+<div class="node" data-n="human"><div class="dot">🙋</div><b>You</b><span>approve the write</span></div>
+</div>
+<div class="approval" id="approval">
+<h3>⏸ Paused — human approval required</h3>
+<p style="margin:6px 0 0">The writer wants to run <span class="mono">save_note</span>, a write tool. In the Python system the run state is persisted to SQLite at this point, so it can resume after a full process restart. Your call:</p>
+<p class="mono" id="approvalText" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.85rem"></p>
+<textarea id="editText" rows="2" aria-label="Edited note text"></textarea>
+<div class="row">
+<button class="btn ok" id="approveBtn">✓ Approve &amp; save</button>
+<button class="btn danger" id="rejectBtn">✕ Reject (skip step)</button>
+<button class="btn ghost" id="editBtn">✎ Edit first</button>
+</div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Run log &amp; audit trail</h3><div class="log" id="agentLog">Press “Run task”. The supervisor will plan 4 steps: recall → compute → draft → save.</div></div>
+<div class="panel"><h3>Persistent memory (SQLite in the real system)</h3><div id="memList"></div>
+<p style="font-size:.85rem;color:var(--stone)">Recall scores are real TF-IDF cosine similarity, computed in your browser over these notes — same approach as the Python <span class="mono">memory.py</span>.</p></div>
+</div>
+</div>
+
+<div class="how">
+<div class="howCard"><h3>Why the approval gate matters</h3><p>Most agent demos let the model write freely. Here every write tool is gated: the run pauses, state persists, and a human approves, rejects, or edits — with before/after recorded in an append-only audit trail.</p></div>
+<div class="howCard"><h3>Tools fail closed</h3><p>Every tool call is schema-validated against an allow-list with timeouts and retries. The calculator parses an AST allow-list — never <span class="mono">eval</span>. Validation errors are never retried; they can't succeed by repetition.</p></div>
+<div class="howCard"><h3>Runs offline, honestly</h3><p>The default provider is deterministic and rule-based, and says so. Optional OpenAI/Anthropic adapters are env-keyed and mock-tested; they have not been exercised against the live APIs in this repo's tests.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashankvardhan170300-dotcom/agent-orchestration-system.git
+cd agent-orchestration-system &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 58 passed
+agent-orch --db /tmp/demo.db demo       # the exact scenario above</code></div>
+</section>
+
+<section class="project reveal" id="gateway">
+<div class="projHead"><div><span class="num">Project 02</span><h2>LLM Gateway with Fallback Routing</h2></div>
+<a class="repoBtn" href="https://github.com/shashankvardhan170300-dotcom/llm-gateway-fallback-routing" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">One proxy every LLM call runs through: hashed team keys, token-bucket rate limits, reservation-based budgets, ordered provider failover, and circuit breakers. Try it: <b>kill the primary provider</b>, send requests, and watch retries, fallback, the breaker, and eventually a 429.</p>
+<div class="chips"><span class="chip gold">35 tests passed</span><span class="chip">FastAPI + httpx</span><span class="chip">Token bucket · budgets · circuit breakers</span><span class="chip">Prometheus metrics</span></div>
+
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — team “alpha” sends requests</span><span class="sim">Browser simulation · invented demo prices</span></div>
+<div class="controls">
+<button class="btn gold" id="sendReq">Send request</button>
+<button class="btn ghost" id="sendBurst">Send 6 fast</button>
+<label class="switch"><input type="checkbox" id="killPrimary"/> Primary provider is DOWN</label>
+<button class="btn ghost" id="resetGw">Reset</button>
+</div>
+<div class="meters">
+<div class="meter"><b>Primary provider</b><span class="big" id="primState">Healthy</span><br><span class="pill closed" id="primBreaker">breaker: closed</span><div style="font-size:.8rem;color:var(--stone);margin-top:6px" id="primFails">0 consecutive failures</div></div>
+<div class="meter"><b>Fallback provider</b><span class="big">Echo</span><br><span class="pill closed">breaker: closed</span><div style="font-size:.8rem;color:var(--stone);margin-top:6px">offline echo model</div></div>
+<div class="meter"><b>Rate limit — token bucket</b><div class="tokens" id="tokens"></div><div style="font-size:.8rem;color:var(--stone);margin-top:6px">capacity 5 · refills 1 / 2s in this demo</div></div>
+<div class="meter"><b>Team budget (demo)</b><span class="big" id="budgetBig">$1.0000</span><div class="bar"><i id="budgetBar" style="width:100%"></i></div><div style="font-size:.8rem;color:var(--stone);margin-top:6px" id="budgetHint">remaining of $1.00 · reserve → settle at actual cost</div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Request log</h3><div class="log" id="gwLog">Send a request. Then flip the primary DOWN and send more — watch the retry, the fallback, and the circuit breaker open after 3 failed requests.</div></div>
+<div class="panel"><h3>Metrics (Prometheus-style)</h3><div class="log" id="gwMetrics"></div></div>
+</div>
+</div>
+
+<div class="how">
+<div class="howCard"><h3>Never double-charged</h3><p>Each request reserves an estimated cost first, then settles once at the actual token cost. Retries and fallbacks happen inside one reservation — a team only pays for an answer it received. Total failure releases the reservation and returns 502.</p></div>
+<div class="howCard"><h3>Circuit breaker, three states</h3><p>Closed → open after N consecutive failed requests → half-open trial after the reset window. While open, the gateway skips the dead provider instantly instead of paying timeout latency on every call.</p></div>
+<div class="howCard"><h3>Honest scope</h3><p>State is in-memory and single-process; there is no Redis, OpenTelemetry, or streaming in this repo — left out rather than shipped as untested stubs. Vendor adapters are mock-tested only.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashankvardhan170300-dotcom/llm-gateway-fallback-routing.git
+cd llm-gateway-fallback-routing &amp;&amp; pip install -e ".[dev]"
+pytest                        # 35 passed
+python -m llm_gateway.demo    # scripted outage → fallback → 429</code></div>
+</section>
+
+<section class="project reveal" id="rag">
+<div class="projHead"><div><span class="num">Project 03</span><h2>RAG Pipeline with Hybrid Search</h2></div>
+<a class="repoBtn" href="https://github.com/shashankvardhan170300-dotcom/rag-hybrid-search-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Retrieval over internal documents where every answer is checked against its evidence before it ships. BM25 and dense vectors rank side by side, reciprocal-rank fusion merges them, a reranker reorders, and citations must verify <b>verbatim</b> — or the answer is refused. The rankings below are computed live in your browser over the project's sample corpus.</p>
+<div class="chips"><span class="chip gold">42 tests passed</span><span class="chip">BM25 from scratch</span><span class="chip">512-dim hashing vectors</span><span class="chip">recall@5 1.000 · MRR 0.951 — on the included 24-question sample set only</span></div>
+
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — ask the sample handbook</span><span class="sim">Real BM25 + hashing-vector math in your browser · fictional sample corpus</span></div>
+<div class="controls">
+<label for="q">Question</label>
+<input type="text" id="q" style="flex:1;min-width:220px" value="How long are audit logs retained?"/>
+<button class="btn gold" id="askBtn">Search &amp; answer</button>
+</div>
+<div class="controls">
+<span style="font-size:.88rem;color:var(--stone);font-weight:600">Try:</span>
+<button class="btn ghost qpreset">How long are audit logs retained?</button>
+<button class="btn ghost qpreset">Who is allowed to roll back a deploy?</button>
+<button class="btn ghost qpreset">What is the hotel limit in London?</button>
+<button class="btn ghost qpreset">What is the parental leave allowance?</button>
+</div>
+<div class="rankGrid">
+<div class="rank"><h3>① BM25 ranking</h3><p class="hint">Keyword relevance, implemented from scratch — exact terms win.</p><div id="bm25List"></div></div>
+<div class="rank"><h3>② Dense ranking</h3><p class="hint">512-dim signed hashing vectors, cosine similarity — no model download.</p><div id="denseList"></div></div>
+<div class="rank"><h3>③ Fusion + rerank</h3><p class="hint">Reciprocal-rank fusion, then coverage / heading / phrase reranking.</p><div id="fusedList"></div></div>
+</div>
+<div class="answer" id="answerBox"></div>
+</div>
+
+<div class="how">
+<div class="howCard"><h3>Why hybrid?</h3><p>BM25 nails exact terms like “400 days” and error codes; dense vectors catch paraphrases. Fusion gets both. The last preset above shows the other half: a question the corpus can't support is refused, with the reason.</p></div>
+<div class="howCard"><h3>Citations that verify</h3><p>Every quoted sentence is checked verbatim against its retrieved chunk before the answer returns. If verification fails, the pipeline refuses instead of shipping an ungrounded answer.</p></div>
+<div class="howCard"><h3>Honest numbers</h3><p>recall@5 1.000 and MRR 0.951 are measured only on the included 24-question sample set over 8 fictional documents (29 chunks) — a sanity check, not a benchmark claim.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashankvardhan170300-dotcom/rag-hybrid-search-pipeline.git
+cd rag-hybrid-search-pipeline &amp;&amp; pip install -e ".[dev]"
+pytest
+rag-hybrid ingest sample_corpus --index index.json
+rag-hybrid query "How long are audit logs retained?" --index index.json</code></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<h2>Built by Shashank Narayandas</h2>
+<p>Data &amp; ML Engineer · New York. All three projects are original Python, public on GitHub, and run offline with no paid keys.</p>
+<p><a href="https://github.com/shashankvardhan170300-dotcom/agent-orchestration-system" target="_blank" rel="noopener">Agent Orchestration</a> · <a href="https://github.com/shashankvardhan170300-dotcom/llm-gateway-fallback-routing" target="_blank" rel="noopener">LLM Gateway</a> · <a href="https://github.com/shashankvardhan170300-dotcom/rag-hybrid-search-pipeline" target="_blank" rel="noopener">RAG Pipeline</a> · <a href="mailto:shashank.n.aiml@gmail.com">shashank.n.aiml@gmail.com</a> · <a href="https://www.linkedin.com/in/shashank-ai-ml" target="_blank" rel="noopener">LinkedIn</a></p>
+</div></footer>
+
+<script>
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var wait=function(ms){return new Promise(function(r){setTimeout(r,reduced?Math.min(ms,60):ms)})};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var STOP={the:1,a:1,an:1,of:1,to:1,in:1,is:1,are:1,what:1,how:1,who:1,when:1,for:1,on:1,and:1,or:1,do:1,does:1,can:1,i:1,my:1,me:1,it:1,be:1,long:1,much:1,many:1};
+function toks(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){return w&&!STOP[w]})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+/* ===== 1 AGENT ===== */
+var seedMem=[
+ "Invoice dashboard decision: the late-payment fee is 8 percent of the overdue balance, and finance reviews it monthly.",
+ "Deploy window is Tuesday evening; rollbacks restore the previous container image.",
+ "On-call handover happens Monday 9am; severity one incidents need updates every thirty minutes."];
+var memories=seedMem.slice(), agentBusy=false, pendingNote="", auditCount=0, lastCalc=null;
+function tfidfRecall(query,docs){
+ var q=toks(query), df={};
+ docs.forEach(function(d){var seen={};toks(d).forEach(function(w){if(!seen[w]){seen[w]=1;df[w]=(df[w]||0)+1}})});
+ function vec(words){var tf={};words.forEach(function(w){tf[w]=(tf[w]||0)+1});var v={};
+  Object.keys(tf).forEach(function(w){var idf=Math.log((docs.length+1)/((df[w]||0)+1))+1;v[w]=tf[w]*idf});return v}
+ var qv=vec(q),qn=Math.sqrt(Object.keys(qv).reduce(function(a,w){return a+qv[w]*qv[w]},0))||1;
+ return docs.map(function(d,i){var dv=vec(toks(d)),dot=0;
+  Object.keys(qv).forEach(function(w){if(dv[w])dot+=qv[w]*dv[w]});
+  var dn=Math.sqrt(Object.keys(dv).reduce(function(a,w){return a+dv[w]*dv[w]},0))||1;
+  return {i:i,text:d,score:dot/(qn*dn)}}).sort(function(a,b){return b.score-a.score});
+}
+function renderMem(scores){
+ $("memList").innerHTML=memories.map(function(m,i){
+  var s=scores?scores.filter(function(x){return x.i===i})[0]:null;
+  return '<div class="mem">'+(s&&s.score>0.01?'<span class="score">'+s.score.toFixed(3)+'</span>':"")+esc(m)+'</div>'}).join("");
+}
+function alog(html){var el=$("agentLog");el.innerHTML+=html+"\n";el.scrollTop=el.scrollHeight}
+function audit(ev){auditCount++;alog('<span class="dim">audit['+auditCount+']</span> '+ev)}
+function setNode(name,cls){document.querySelectorAll("#flow .node").forEach(function(n){if(n.dataset.n===name){n.classList.remove("active","done","wait");if(cls)n.classList.add(cls)}})}
+function safeCalc(expr){
+ var parts=expr.split(/\s+/), nums=[], ops=[];
+ for(var i=0;i<parts.length;i++){if(i%2===0){var n=parseFloat(parts[i]);if(isNaN(n))return null;nums.push(n)}else{if("+-*/".indexOf(parts[i])<0)return null;ops.push(parts[i])}}
+ for(var j=0;j<ops.length;j++){if(ops[j]==="*"||ops[j]==="/"){var r=ops[j]==="*"?nums[j]*nums[j+1]:nums[j]/nums[j+1];nums.splice(j,2,r);ops.splice(j,1);j--}}
+ var v=nums[0];
+ for(var k=0;k<ops.length;k++){v=ops[k]==="+"?v+nums[k+1]:v-nums[k+1]}
+ return isFinite(v)?Math.round(v*1e10)/1e10:null;
+}
+async function runAgent(){
+ if(agentBusy)return;agentBusy=true;$("runAgent").disabled=true;
+ auditCount=0;$("approval").classList.remove("show");
+ document.querySelectorAll("#flow .node").forEach(function(n){n.classList.remove("active","done","wait")});
+ var goal=$("goal").value.trim()||"Recall the invoice decision, compute 1250 * 0.08, and save a note";
+ $("agentLog").innerHTML="";alog('<span class="g">goal:</span> '+esc(goal));audit("run_created");
+ setNode("supervisor","active");await wait(750);
+ alog('<span class="g">supervisor:</span> plan validated — 4 steps (recall→researcher, compute→analyst, draft→writer, save→writer)');audit("plan_created");
+ setNode("supervisor","done");
+ setNode("researcher","active");audit("step_started recall · tool=memory_search");await wait(800);
+ var hits=tfidfRecall(goal,memories),top=hits[0];
+ renderMem(hits);
+ if(top&&top.score>0.05){alog('<span class="ok">[recall]</span> score='+top.score.toFixed(3)+" — "+esc(top.text))}
+ else{alog('<span class="ok">[recall]</span> No relevant memories found.')}
+ audit("step_completed recall");setNode("researcher","done");
+ setNode("analyst","active");audit("step_started compute · tool=calculator");await wait(800);
+ var m=goal.match(/[\d.]+\s*[*+\-/]\s*[\d.]+(?:\s*[*+\-/]\s*[\d.]+)*/);
+ var expr=m?m[0].replace(/([*+\-/])/g," $1 ").replace(/\s+/g," ").trim():null;
+ var calc=expr?safeCalc(expr):null;lastCalc=calc;
+ if(calc!==null){alog('<span class="ok">[compute]</span> '+esc(expr)+" = <b>"+calc+"</b>  (AST allow-list in Python, never eval)")}
+ else{alog('<span class="ok">[compute]</span> no arithmetic in goal — analyst runs text_stats instead: '+goal.split(/\s+/).length+" words")}
+ audit("step_completed compute");setNode("analyst","done");
+ setNode("writer","active");audit("step_started draft");await wait(850);
+ pendingNote="Summary for: "+goal+(top&&top.score>0.05?" | Recalled: "+top.text:"")+(calc!==null?" | Computed: "+expr+" = "+calc:"");
+ alog('<span class="ok">[draft]</span> '+esc(pendingNote));
+ audit("step_completed draft");setNode("writer","done");
+ setNode("human","wait");audit("approval_requested — save_note is a write tool");
+ alog('<span class="bad">⏸ waiting_approval</span> — state persisted. In the Python system a fresh process can resume from SQLite alone.');
+ $("approvalText").textContent='save_note({"text": "'+pendingNote+'"})';
+ $("editText").value=pendingNote;$("editText").style.display="none";
+ $("approval").classList.add("show");
+ $("approval").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+}
+async function finishAgent(decision){
+ $("approval").classList.remove("show");setNode("human","done");
+ if(decision==="reject"){
+  audit("approval_rejected — step 'save' skipped, run continues");
+  alog('<span class="bad">[save]</span> skipped by human. Memory unchanged ('+memories.length+" notes).");
+ }else{
+  if(decision==="edit"){audit("approval_edited — before/after recorded in audit trail")}
+  audit("approval_granted");audit("step_started save · tool=save_note");await wait(600);
+  memories.push(pendingNote);renderMem(tfidfRecall($("goal").value,memories));
+  alog('<span class="ok">[save]</span> Saved memory. Memory now holds '+memories.length+" notes — run it again and recall will find your note.");
+  audit("step_completed save");
+ }
+ audit("run_completed");
+ alog('<span class="g">status: completed</span> · '+auditCount+" audit events");
+ agentBusy=false;$("runAgent").disabled=false;
+}
+$("runAgent").onclick=runAgent;
+$("approveBtn").onclick=function(){finishAgent("approve")};
+$("rejectBtn").onclick=function(){finishAgent("reject")};
+$("editBtn").onclick=function(){
+ var t=$("editText");
+ if(t.style.display!=="block"){t.style.display="block";t.focus();$("editBtn").textContent="✓ Use edited text & approve"}
+ else{pendingNote=t.value.trim()||pendingNote;$("editBtn").textContent="✎ Edit first";finishAgent("edit")}
+};
+$("resetAgent").onclick=function(){memories=seedMem.slice();renderMem(null);agentBusy=false;$("runAgent").disabled=false;
+ $("approval").classList.remove("show");
+ document.querySelectorAll("#flow .node").forEach(function(n){n.classList.remove("active","done","wait")});
+ $("agentLog").textContent="Reset. Press “Run task”."};
+renderMem(null);
+
+/* ===== 2 GATEWAY ===== */
+var gw={tokens:5,cap:5,budget:1,spent:0,req:0,ok:0,limited:0,failReq:0,consecFail:0,breaker:"closed",openUntil:0,servedPrimary:0,servedFallback:0,busy:false};
+function gwRender(){
+ var th="";for(var i=0;i<gw.cap;i++)th+='<i class="'+(i<gw.tokens?"":"empty")+'"></i>';
+ $("tokens").innerHTML=th;
+ var remaining=Math.max(0,gw.budget-gw.spent);
+ $("budgetBig").textContent="$"+remaining.toFixed(4);
+ var bar=$("budgetBar");bar.style.width=(remaining/gw.budget*100)+"%";bar.className=remaining<0.2?"low":"";
+ $("budgetHint").textContent="remaining of $1.00 · spent $"+gw.spent.toFixed(4)+" · reserve → settle at actual cost";
+ var down=$("killPrimary").checked;
+ $("primState").textContent=gw.breaker==="open"?"Skipped (breaker open)":down?"DOWN":"Healthy";
+ var pill=$("primBreaker");pill.textContent="breaker: "+gw.breaker;pill.className="pill "+(gw.breaker==="closed"?"closed":gw.breaker==="open"?"open":"half");
+ $("primFails").textContent=gw.consecFail+" consecutive failed requests (opens at 3)";
+ $("gwMetrics").innerHTML=
+ "llm_gateway_chat_requests_total{outcome=\"success\",team=\"alpha\"} "+gw.ok+"\n"+
+ "llm_gateway_chat_requests_total{outcome=\"rate_limited\",team=\"alpha\"} "+gw.limited+"\n"+
+ "llm_gateway_requests_by_provider{provider=\"primary\"} "+gw.servedPrimary+"\n"+
+ "llm_gateway_requests_by_provider{provider=\"fallback\"} "+gw.servedFallback+"\n"+
+ "llm_gateway_cost_usd_total{team=\"alpha\"} "+gw.spent.toFixed(4)+"\n"+
+ "llm_gateway_circuit_breaker_state{provider=\"primary\"} "+(gw.breaker==="closed"?0:gw.breaker==="half-open"?1:2);
+}
+function glog(html){var el=$("gwLog");if(gw.req===1&&el.textContent.indexOf("Send a request")===0)el.innerHTML="";el.innerHTML+=html+"\n";el.scrollTop=el.scrollHeight}
+setInterval(function(){if(gw.tokens<gw.cap){gw.tokens++;gwRender()}
+ if(gw.breaker==="open"&&Date.now()>gw.openUntil){gw.breaker="half-open";glog('<span class="g">circuit breaker → half-open</span> — next request is a trial');gwRender()}},2000);
+async function sendReq(){
+ if(gw.busy)return;gw.busy=true;gw.req++;var id=gw.req;
+ if(gw.tokens<1){gw.limited++;glog('<span class="bad">#'+id+" → HTTP 429</span> token bucket empty · Retry-After: 2s");gwRender();gw.busy=false;return}
+ gw.tokens--;
+ var est=0.0022;
+ if(gw.spent+est>gw.budget){glog('<span class="bad">#'+id+" → HTTP 402</span> budget exceeded (spent + reserved + estimate > limit)");gw.tokens++;gwRender();gw.busy=false;return}
+ glog('<span class="dim">#'+id+"</span> auth ✓ (hashed team key) · token taken · reserved $"+est.toFixed(4));
+ gwRender();await wait(420);
+ var down=$("killPrimary").checked, served=null, attempts=[];
+ if(gw.breaker==="open"){attempts.push("primary skipped — breaker open")}
+ else{
+  for(var a=1;a<=2;a++){
+   if(down){attempts.push("primary attempt "+a+" ✕ outage");await wait(380)}
+   else{attempts.push("primary attempt "+a+" ✓");served="primary";break}
+  }
+  if(!served&&down){gw.consecFail++;
+   if(gw.breaker==="half-open"||gw.consecFail>=3){gw.breaker="open";gw.openUntil=Date.now()+10000;attempts.push('<span class="bad">breaker OPEN</span> for 10s (demo window; 30s default in code)')}
+  }
+  if(served){gw.consecFail=0;if(gw.breaker==="half-open"){gw.breaker="closed";attempts.push('<span class="ok">breaker closed</span> — trial succeeded')}}
+ }
+ if(!served){await wait(380);attempts.push("fallback (echo) ✓");served="fallback"}
+ attempts.forEach(function(t){glog("   "+t)});
+ var cost=0.0022;gw.spent+=cost;gw.ok++;
+ if(served==="primary")gw.servedPrimary++;else gw.servedFallback++;
+ glog('<span class="ok">#'+id+" → HTTP 200</span> served by <b>"+served+"</b> · settled $"+cost.toFixed(4)+" once (retries inside one reservation — no double-charge)");
+ gwRender();gw.busy=false;
+}
+$("sendReq").onclick=sendReq;
+$("sendBurst").onclick=async function(){for(var i=0;i<6;i++){await sendReq();await wait(120)}};
+$("killPrimary").onchange=gwRender;
+$("resetGw").onclick=function(){gw={tokens:5,cap:5,budget:1,spent:0,req:0,ok:0,limited:0,failReq:0,consecFail:0,breaker:"closed",openUntil:0,servedPrimary:0,servedFallback:0,busy:false};
+ $("killPrimary").checked=false;$("gwLog").textContent="Reset. Send a request, then flip the primary DOWN.";gwRender()};
+gwRender();
+
+/* ===== 3 RAG ===== */
+var CHUNKS=[
+{src:"data-retention.md",head:"Data Retention > Audit logs",text:"Audit logs recording who accessed or changed customer data are retained for 400 days in append-only storage. After 400 days the logs are deleted automatically and the deletion itself is recorded in the compliance register. Audit logs must never be edited, even to correct an obvious typo."},
+{src:"data-retention.md",head:"Data Retention > Customer exports",text:"Customer data exports generated by support staff expire after seven days. The export file is encrypted with a per-request key, and the download link works only once."},
+{src:"data-retention.md",head:"Data Retention > Backups",text:"Database backups are taken every six hours and kept for 35 days. One backup per month is copied to cold storage and kept for thirteen months. Restore drills run every quarter."},
+{src:"data-retention.md",head:"Data Retention > Deleted accounts",text:"When a customer deletes an account, personal data is removed from live systems within 30 days. Invoices are the exception: tax rules require invoice records to be kept for seven years."},
+{src:"deployment.md",head:"Deployment > Release train",text:"Services deploy from the main branch whenever tests pass; there is no weekly release train. Deploys are blocked automatically while a severity one incident is open. Friday afternoon deploys are allowed, but the author must stay available for one hour afterwards."},
+{src:"deployment.md",head:"Deployment > Database migrations",text:"Database migrations must be backward compatible with the previous release, so a rollback never needs a schema change. Renaming or dropping a column happens in two releases at least a week apart."},
+{src:"deployment.md",head:"Deployment > Feature flags",text:"Risky behaviour ships behind a feature flag that defaults to off. Flags are rolled out to internal accounts first, then five percent of customers, then everyone."},
+{src:"deployment.md",head:"Deployment > Rollbacks",text:"Any engineer may roll back a deploy without asking permission. The rollback command restores the previous container image and takes about four minutes."},
+{src:"incident-response.md",head:"Incident Response > Declaring an incident",text:"Anyone may declare an incident when a customer-facing service is unavailable, returning incorrect results, or losing data. The person who declares the incident pages the on-call engineer for the affected service."},
+{src:"incident-response.md",head:"Incident Response > Severity levels",text:"Severity one means customers cannot complete a core task or data is being lost. Severity one incidents require a status update every thirty minutes until the service recovers."},
+{src:"onboarding.md",head:"Onboarding > Access ramp",text:"Read-only production access is available after the security training is complete. Write access to production requires the manager's approval and at least thirty days in the role."},
+{src:"onboarding.md",head:"Onboarding > Thirty sixty ninety",text:"At thirty days the manager and joiner review what has been learned. At ninety days they join the on-call rotation as a secondary, shadowing a primary for at least two rotations before carrying the pager alone."},
+{src:"procurement.md",head:"Procurement > Spending limits",text:"Purchases up to 500 dollars need no prior approval if they are on the approved tools list. Above 5,000 dollars finance must approve, and above 25,000 dollars the request also needs two competing quotes."},
+{src:"procurement.md",head:"Procurement > Invoices and payment",text:"Invoices are paid on the last working day of the month following receipt. A purchase order number must appear on every invoice above 1,000 dollars."},
+{src:"security-access.md",head:"Security and Access > Authentication",text:"All staff accounts require a hardware security key as the second factor. SMS codes are not accepted for any internal system."},
+{src:"security-access.md",head:"Security and Access > Production access",text:"Production access is granted just in time for a maximum of eight hours and then expires automatically. Every production session is recorded in the audit logs."},
+{src:"security-access.md",head:"Security and Access > Secrets",text:"Secrets live in the company vault and are injected at deploy time. A secret that appears in a git commit is treated as compromised and rotated immediately."},
+{src:"support-escalation.md",head:"Support Escalation > First response",text:"Support acknowledges every customer ticket within four working hours. Tickets from customers reporting data loss jump the queue and are acknowledged within thirty minutes."},
+{src:"support-escalation.md",head:"Support Escalation > Escalating to engineering",text:"A ticket is escalated to engineering when support has reproduced the problem, or when the customer has waited two working days without a workaround."},
+{src:"travel-expenses.txt",head:"Travel and expenses",text:"Flights under five hours are booked in economy. Hotels are reimbursed up to 220 dollars per night in most cities and up to 320 dollars per night in New York, London, and Tokyo. Meals while travelling are reimbursed up to 75 dollars per day."}
+];
+function hashVec(words){var v=new Float64Array(512);
+ words.forEach(function(w){var h=2166136261;for(var i=0;i<w.length;i++){h^=w.charCodeAt(i);h=Math.imul(h,16777619)}
+  v[Math.abs(h)%512]+=((h>>8)&1)?1:-1});
+ var n=0;for(var i=0;i<512;i++)n+=v[i]*v[i];n=Math.sqrt(n)||1;
+ for(var j=0;j<512;j++)v[j]/=n;return v}
+function bm25Scores(q){
+ var docs=CHUNKS.map(function(c){return toks(c.head+" "+c.text)});
+ var avg=docs.reduce(function(a,d){return a+d.length},0)/docs.length,df={};
+ docs.forEach(function(d){var s={};d.forEach(function(w){if(!s[w]){s[w]=1;df[w]=(df[w]||0)+1}})});
+ var k1=1.5,b=0.75;
+ return docs.map(function(d,i){var tf={};d.forEach(function(w){tf[w]=(tf[w]||0)+1});var score=0;
+  q.forEach(function(w){if(!tf[w])return;var idf=Math.log(1+(docs.length-df[w]+0.5)/(df[w]+0.5));
+   score+=idf*(tf[w]*(k1+1))/(tf[w]+k1*(1-b+b*d.length/avg))});
+  return {i:i,score:score}});
+}
+function denseScores(q){var qv=hashVec(q);
+ return CHUNKS.map(function(c,i){var dv=hashVec(toks(c.head+" "+c.text)),dot=0;
+  for(var j=0;j<512;j++)dot+=qv[j]*dv[j];return {i:i,score:dot}})}
+function rankList(el,rows,fmt){
+ el.innerHTML=rows.slice(0,4).map(function(r,idx){var c=CHUNKS[r.i];
+  return '<div class="hit"><span class="s">'+fmt(r.score)+'</span><b>'+(idx+1)+". "+esc(c.src)+'</b><small>'+esc(c.head)+'</small>'+esc(c.text.slice(0,110))+"…</div>"}).join("");
+}
+function ask(scroll){
+ var query=$("q").value.trim();if(!query)return;
+ var q=toks(query);
+ var bm=bm25Scores(q).sort(function(a,b){return b.score-a.score});
+ var dn=denseScores(q).sort(function(a,b){return b.score-a.score});
+ var rrf={};
+ bm.forEach(function(r,idx){rrf[r.i]=(rrf[r.i]||0)+1/(60+idx+1)});
+ dn.forEach(function(r,idx){rrf[r.i]=(rrf[r.i]||0)+1/(60+idx+1)});
+ var fused=Object.keys(rrf).map(function(i){i=+i;var c=CHUNKS[i];
+  var body=toks(c.text),head=toks(c.head);
+  var cov=q.filter(function(w){return body.indexOf(w)>=0}).length/Math.max(q.length,1);
+  var hm=q.filter(function(w){return head.indexOf(w)>=0}).length/Math.max(q.length,1);
+  var phrase=c.text.toLowerCase().indexOf(query.toLowerCase().replace(/[?]/g,""))>=0?1:0;
+  return {i:i,score:rrf[i]*10+cov*0.6+hm*0.3+phrase*0.2,cov:cov}}).sort(function(a,b){return b.score-a.score});
+ rankList($("bm25List"),bm,function(s){return s.toFixed(2)});
+ rankList($("denseList"),dn,function(s){return s.toFixed(3)});
+ rankList($("fusedList"),fused,function(s){return s.toFixed(3)});
+ var best=null;
+ fused.slice(0,3).forEach(function(r){var c=CHUNKS[r.i];
+  c.text.split(/(?<=[.])\s+/).forEach(function(sent){
+   var st=toks(sent),cov=q.filter(function(w){return st.indexOf(w)>=0}).length/Math.max(q.length,1);
+   if(!best||cov>best.cov)best={sent:sent,cov:cov,chunk:c}})});
+ var box=$("answerBox");box.classList.add("show");
+ if(!best||best.cov<0.3){
+  box.classList.add("refused");
+  box.innerHTML="<h3 style='font-family:Public Sans;font-size:1rem'>🚫 Refused — no grounded answer</h3>"+
+   "<p>I could not find support for an answer in the indexed documents.</p>"+
+   "<p class='cite'>Reason: best retrieved sentence covers "+Math.round((best?best.cov:0)*100)+"% of the question terms, below the 30% threshold. The pipeline refuses rather than inventing an answer — exactly the behaviour in the Python <span class='mono'>answering.py</span>.</p>";
+ }else{
+  box.classList.remove("refused");
+  var verified=best.chunk.text.indexOf(best.sent)>=0;
+  var highlighted=esc(best.sent);
+  q.forEach(function(w){highlighted=highlighted.replace(new RegExp("\\b("+w+")\\b","gi"),"<mark>$1</mark>")});
+  box.innerHTML="<h3 style='font-family:Public Sans;font-size:1rem'>Grounded answer</h3>"+
+   "<p style='font-size:1.05rem'>"+highlighted+" <b>[1]</b></p>"+
+   "<p class='verify'>"+(verified?"✓ Citation verified verbatim against the retrieved chunk":"✕ Citation failed verification")+" · sentence covers "+Math.round(best.cov*100)+"% of question terms</p>"+
+   "<p class='cite'>[1] "+esc(best.chunk.src)+" :: "+esc(best.chunk.head)+"<br>“"+esc(best.sent)+"”</p>";
+ }
+ if(scroll)box.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+}
+$("askBtn").onclick=function(){ask(true)};
+$("q").addEventListener("keydown",function(e){if(e.key==="Enter")ask(true)});
+document.querySelectorAll(".qpreset").forEach(function(b){b.onclick=function(){$("q").value=b.textContent.trim();ask(true)}});
+ask(false);
+</script>
+</body>
+</html>
