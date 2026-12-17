@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
 <link rel="icon" href="data:,"/>
-<title>Three AI Systems, Running Live — Shashank Narayandas</title>
+<title>Nine AI Systems, Running Live — Shashank Narayandas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -119,6 +119,28 @@ footer{background:var(--navy);color:#aeb9cf;margin-top:80px;padding:48px 0}
 footer h2{color:#fff;font-size:1.8rem;margin-bottom:10px}
 footer a{color:var(--gold2)}
 .reveal{transition:opacity .7s ease,transform .7s ease}
+input[type=range]{accent-color:var(--gold);width:170px;max-width:55vw}
+canvas.viz{width:100%;height:auto;display:block;background:#fbf8ef}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:20px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.kpi b{color:var(--navy);font-size:.85rem;display:block}.kpi .big{font-family:Fraunces,serif;font-size:1.5rem;color:var(--navy)}
+.kpi small{color:var(--stone)}
+table.eval{width:100%;border-collapse:collapse;font-size:.9rem}
+table.eval th,table.eval td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.eval th{color:var(--navy);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}.pend{color:var(--stone)}
+.psiRow{display:grid;grid-template-columns:130px 1fr 70px;gap:12px;align-items:center;margin-bottom:14px;font-size:.9rem}
+.psiRow b{color:var(--navy)}
+.psiTrack{height:16px;background:#ece6d8;border-radius:99px;overflow:hidden;position:relative}
+.psiTrack i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .6s ease,background .6s}
+.verdict{margin:0 20px 20px;border-radius:14px;padding:16px 18px;border:1.5px solid var(--line);background:#fdfaf2;display:none}
+.verdict.show{display:block;animation:rise .4s ease}
+.verdict.bad{border-color:var(--bad);background:#fdf3f1}.verdict.good{border-color:var(--ok);background:#f2f8f3}
+.steps{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}
+.step{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:600;color:var(--stone);background:#fff;transition:.3s}
+.step.done{border-color:var(--ok);color:var(--ok);background:#eaf4ee}
+.flagship{color:#7d5f22;background:#f7efdb;border:1px solid var(--gold);border-radius:999px;padding:3px 12px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;margin-left:10px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.psiRow{grid-template-columns:92px 1fr 56px}table.eval{font-size:.82rem}table.eval th:nth-child(2),table.eval td:nth-child(2),table.eval th:nth-child(3),table.eval td:nth-child(3){display:none}table.eval th,table.eval td{padding:8px 6px}.driftNote{margin-left:104px!important}}
 @media(max-width:860px){.grid2,.rankGrid,.how{grid-template-columns:1fr}.panel+.panel,.rank+.rank{border-left:0;border-top:1px solid var(--line)}.meters{grid-template-columns:1fr 1fr}.flow{padding:20px 6px 4px}.node .dot{width:44px;height:44px;font-size:1.05rem}.node::before{top:22px}.node b{font-size:.74rem}.node span{display:none}.projHead{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -129,17 +151,23 @@ footer a{color:var(--gold2)}
 <svg class="nodes" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><g stroke="#b08a3c" stroke-width="1" opacity=".55"><path d="M80 420 L320 240 L560 340 L820 150 L1100 260" fill="none"/><path d="M320 240 L520 90 L820 150" fill="none"/><path d="M560 340 L760 430 L1100 260" fill="none"/></g><g fill="#d9b96a"><circle cx="80" cy="420" r="5"/><circle cx="320" cy="240" r="7"/><circle cx="560" cy="340" r="5"/><circle cx="820" cy="150" r="8"/><circle cx="1100" cy="260" r="5"/><circle cx="520" cy="90" r="4"/><circle cx="760" cy="430" r="4"/></g></svg>
 <div class="wrap">
 <p class="eyebrow">Shashank Narayandas · Data &amp; ML Engineer</p>
-<h1>Three AI systems. <em>Press run</em> and watch them work.</h1>
-<p class="lede">I built these three projects from scratch in Python — a multi-agent orchestrator, an LLM gateway with fallback routing, and a hybrid-search RAG pipeline. Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
+<h1>Nine AI systems. <em>Press run</em> and watch them work.</h1>
+<p class="lede">I built these nine projects from scratch in Python — from a hand-written HNSW vector database, an MCP server, and LoRA fine-tuning with my own autodiff engine, to agent orchestration, an LLM gateway, hybrid-search RAG, an eval harness, drift detection, and a semantic cache. Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
 <nav class="nav">
-<a href="#agent">1 · Agent Orchestration</a>
-<a href="#gateway">2 · LLM Gateway</a>
-<a href="#rag">3 · RAG Hybrid Search</a>
+<a href="#hnsw">HNSW Vector DB</a>
+<a href="#mcp">MCP Toolkit</a>
+<a href="#lora">LoRA from Scratch</a>
+<a href="#agent">Agent Orchestration</a>
+<a href="#gateway">LLM Gateway</a>
+<a href="#rag">RAG Hybrid Search</a>
+<a href="#eval">Eval Harness</a>
+<a href="#drift">Drift Monitor</a>
+<a href="#cache">Semantic Cache</a>
 </nav>
 <div class="heroStats">
-<div class="stat"><b>135</b><span>tests passing across the 3 repos</span></div>
+<div class="stat"><b>390</b><span>tests passing across the 9 repos</span></div>
+<div class="stat"><b>9</b><span>original Python systems, public on GitHub</span></div>
 <div class="stat"><b>0</b><span>paid API keys needed to run them</span></div>
-<div class="stat"><b>100%</b><span>original code, written from scratch</span></div>
 </div>
 <p class="note">Honesty note: the demos on this page are interactive simulations of the Python systems, running in your browser with sample data — not the live backends. The real code, tests, and Dockerfiles are in the linked GitHub repos.</p>
 </div>
@@ -147,9 +175,116 @@ footer a{color:var(--gold2)}
 
 <main class="wrap">
 
+<section class="project reveal" id="hnsw">
+<div class="projHead"><div><span class="num">Project 01</span><span class="flagship">Flagship</span><h2>HNSW Vector Database</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/hnsw-vector-database" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">The approximate nearest-neighbor index inside every vector database — built from scratch: layered navigable small-world graphs, greedy beam search, metadata filtering, persistence, and a FastAPI service. Try it: insert points, move the query, and raise <span class="mono">efSearch</span> to trade speed for recall.</p>
+<div class="chips"><span class="chip gold">50 tests passed</span><span class="chip">recall@10 0.955 at 10k vectors — measured on synthetic data</span><span class="chip">53.9× faster than exact search — same synthetic benchmark</span><span class="chip">NumPy + FastAPI</span></div>
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — graph search vs exact search</span><span class="sim">Browser simulation · 2-D sample points so you can see the graph</span></div>
+<div class="controls">
+<button class="btn gold" id="hnswRun">Run search</button>
+<button class="btn ghost" id="hnswInsert">Insert 40 points</button>
+<button class="btn ghost" id="hnswQuery">New query point</button>
+<label for="ef">efSearch <span class="mono" id="efVal">16</span></label>
+<input type="range" id="ef" min="4" max="80" step="4" value="16"/>
+</div>
+<canvas class="viz" id="hnswCanvas" width="1120" height="460" aria-label="Scatter plot of indexed points, visited nodes, and nearest neighbors"></canvas>
+<div class="kpis">
+<div class="kpi"><b>Indexed points</b><span class="big" id="hnswN">–</span><br><small>layer 0 holds all of them</small></div>
+<div class="kpi"><b>Nodes visited</b><span class="big" id="hnswVisited">–</span><br><small id="hnswVisitedHint">exact search visits every point</small></div>
+<div class="kpi"><b>recall@10 (this query)</b><span class="big" id="hnswRecall">–</span><br><small>vs brute-force exact top-10</small></div>
+<div class="kpi"><b>Distance computations</b><span class="big" id="hnswDists">–</span><br><small id="hnswSpeed">vs exact search</small></div>
+</div>
+<div class="panel" style="border-top:1px solid var(--line)"><h3>Layer descent</h3><div class="log" id="hnswLog" style="min-height:150px">Press “Run search”. The search starts at the entry point on the sparse top layer, greedily descends, then beam-searches layer 0 with width efSearch.</div></div>
+</div>
+<div class="how">
+<div class="howCard"><h3>Why layers work</h3><p>Upper layers are sparse express lanes: long hops get close fast. Each descent hands a better starting point to the denser layer below, so total work grows roughly logarithmically instead of linearly.</p></div>
+<div class="howCard"><h3>The efSearch knob</h3><p>A wider beam explores more candidates: recall climbs, latency follows. Drag the slider and watch visited nodes and recall move together — that tradeoff is the whole tuning story of ANN indexes.</p></div>
+<div class="howCard"><h3>Honest numbers</h3><p>recall@10 0.955 and 53.9× speedup are measured in the repo's benchmark on 10,000 synthetic vectors against exact search — a controlled comparison, not a production claim.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/hnsw-vector-database.git
+cd hnsw-vector-database &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 50 passed
+python -m hnsw_db.benchmark             # recall / latency vs exact search</code></div>
+</section>
+
+<section class="project reveal" id="mcp">
+<div class="projHead"><div><span class="num">Project 02</span><span class="flagship">Flagship</span><h2>MCP Server Toolkit</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/mcp-server-toolkit" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">A Model Context Protocol server <b>and</b> client from scratch — JSON-RPC 2.0 framing, capability negotiation, tools, resources, and prompts over in-process, stdio, and HTTP transports. Try it: run the handshake, list the tools, then call one and read the raw protocol messages.</p>
+<div class="chips"><span class="chip gold">46 tests passed</span><span class="chip">JSON-RPC 2.0 from scratch</span><span class="chip">stdio + HTTP + in-process</span><span class="chip">Tools · resources · prompts</span></div>
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — speak MCP to the server</span><span class="sim">Browser simulation · real JSON-RPC message shapes</span></div>
+<div class="steps" id="mcpSteps">
+<span class="step" data-s="init">1 · initialize</span><span class="step" data-s="list">2 · tools/list</span><span class="step" data-s="call">3 · tools/call</span><span class="step" data-s="res">4 · resources/read</span>
+</div>
+<div class="controls">
+<button class="btn gold" id="mcpInit">Initialize handshake</button>
+<button class="btn ghost" id="mcpList" disabled>tools/list</button>
+<input type="text" id="mcpExpr" value="1250 * 0.08 + 40" aria-label="Calculator expression" style="width:170px"/>
+<button class="btn ghost" id="mcpCalc" disabled>Call calculator</button>
+<button class="btn ghost" id="mcpText" disabled>Call text_stats</button>
+<button class="btn ghost" id="mcpRes" disabled>Read resource</button>
+<button class="btn ghost" id="mcpReset">Reset</button>
+</div>
+<div class="panel"><h3>Wire log — JSON-RPC messages</h3><div class="log" id="mcpLog" style="min-height:260px">Nothing on the wire yet. MCP starts with an initialize handshake: the client proposes a protocol version, the server answers with its capabilities.</div></div>
+</div>
+<div class="how">
+<div class="howCard"><h3>Capability negotiation</h3><p>Client and server declare what they support up front — tools, resources, prompts — so either side can evolve without breaking the other. The handshake above is that contract being agreed.</p></div>
+<div class="howCard"><h3>Three transports, one core</h3><p>The same dispatch core runs in-process for tests, over stdio for local tool servers, and over HTTP for remote ones. Framing changes; message semantics don't.</p></div>
+<div class="howCard"><h3>Errors are protocol too</h3><p>Unknown tools, bad arguments, and malformed requests return structured JSON-RPC errors with codes — never a crashed server or a silent drop.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/mcp-server-toolkit.git
+cd mcp-server-toolkit &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 46 passed
+python -m mcp_toolkit.demo              # handshake → tools → resources</code></div>
+</section>
+
+<section class="project reveal" id="lora">
+<div class="projHead"><div><span class="num">Project 03</span><span class="flagship">Flagship</span><h2>LoRA Fine-Tuning from Scratch</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/lora-finetuning-from-scratch" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">No PyTorch, no autograd library: a hand-written autodiff engine, a tiny transformer in NumPy, and LoRA adapters trained on a style corpus while the base model stays frozen. Try it: pick a rank, train, and watch the loss fall while only a sliver of parameters update.</p>
+<div class="chips"><span class="chip gold">36 tests passed</span><span class="chip">Hand-written autodiff</span><span class="chip">1,792 / 20,581 trainable params (8.71%) at rank 4</span><span class="chip">Loss 2.4724 → 1.7711 — measured run</span></div>
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — train the adapter</span><span class="sim">Browser simulation · measured endpoints from the real run</span></div>
+<div class="controls">
+<label for="rank">LoRA rank r = <span class="mono" id="rankVal">4</span></label>
+<input type="range" id="rank" min="0" max="4" step="1" value="2"/>
+<button class="btn gold" id="loraTrain">Train adapter</button>
+<button class="btn ghost" id="loraMerge" disabled>Merge adapter into base</button>
+</div>
+<div class="kpis">
+<div class="kpi"><b>Trainable parameters</b><span class="big" id="loraParams">1,792</span><br><small>of 20,581 total · <span id="loraPct">8.71%</span></small></div>
+<div class="kpi"><b>Frozen base</b><span class="big" id="loraFrozen">18,789</span><br><small>never updated — that's the point</small></div>
+<div class="kpi"><b>Style loss</b><span class="big" id="loraLoss">2.4724</span><br><small id="loraLossHint">before training</small></div>
+<div class="kpi"><b>Adapter size</b><span class="big" id="loraSize">~7 KB</span><br><small>float32 weights, vs ~80 KB full model</small></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Training loss</h3><svg id="loraChart" viewBox="0 0 520 240" style="width:100%;height:auto" role="img" aria-label="Loss curve chart"></svg></div>
+<div class="panel"><h3>Generation — before vs after</h3>
+<p style="margin:0 0 6px"><b style="color:var(--navy)">Base model:</b></p>
+<p class="mono" id="loraBefore" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.85rem;margin:0 0 14px">the qwick zorple fenna thar glemmib…</p>
+<p style="margin:0 0 6px"><b style="color:var(--navy)">With LoRA adapter:</b></p>
+<p class="mono" id="loraAfter" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.85rem;margin:0">— train the adapter to see the shift —</p>
+<p style="font-size:.85rem;color:var(--stone)">Char-level fragments from a tiny model — the point is the measurable style shift and loss drop, not coherent prose.</p>
+<div class="log" id="loraLog" style="min-height:110px">Base model frozen. Only the low-rank A/B matrices will receive gradients.</div></div>
+</div>
+</div>
+<div class="how">
+<div class="howCard"><h3>Why low rank works</h3><p>Fine-tuning updates are empirically low-rank: a rank-4 update captures most of the adaptation. Two thin matrices replace one huge one — 8.71% of the parameters do the learning.</p></div>
+<div class="howCard"><h3>Autodiff by hand</h3><p>Every gradient flows through a from-scratch reverse-mode autodiff engine over NumPy arrays — matmul, softmax, cross-entropy and all — verified against numerical gradients in the tests.</p></div>
+<div class="howCard"><h3>Merge = exact</h3><p>After training, W + BA folds back into the base weights. The merged model matches adapter inference exactly (verified in tests), so deployment pays zero extra latency.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/lora-finetuning-from-scratch.git
+cd lora-finetuning-from-scratch &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 36 passed
+python -m lora_scratch.demo             # train adapter, compare generations</code></div>
+</section>
+
 <section class="project reveal" id="agent">
-<div class="projHead"><div><span class="num">Project 01</span><h2>Agent Orchestration System</h2></div>
-<a class="repoBtn" href="https://github.com/shashankvardhan170300-dotcom/agent-orchestration-system" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<div class="projHead"><div><span class="num">Project 04</span><h2>Agent Orchestration System</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/agent-orchestration-system" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">A supervisor plans a goal and delegates to specialist agents — researcher, analyst, writer. Agents call schema-validated, allow-listed tools; memory persists in SQLite with TF-IDF recall; and any write step <b>pauses for a human</b> to approve, reject, or edit before it runs. Try it: run the task, then make the approval decision yourself.</p>
 <div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">Pure Python · zero runtime dependencies</span><span class="chip">SQLite memory + audit trail</span><span class="chip">Human-in-the-loop state machine</span></div>
 
@@ -191,15 +326,15 @@ footer a{color:var(--gold2)}
 <div class="howCard"><h3>Tools fail closed</h3><p>Every tool call is schema-validated against an allow-list with timeouts and retries. The calculator parses an AST allow-list — never <span class="mono">eval</span>. Validation errors are never retried; they can't succeed by repetition.</p></div>
 <div class="howCard"><h3>Runs offline, honestly</h3><p>The default provider is deterministic and rule-based, and says so. Optional OpenAI/Anthropic adapters are env-keyed and mock-tested; they have not been exercised against the live APIs in this repo's tests.</p></div>
 </div>
-<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashankvardhan170300-dotcom/agent-orchestration-system.git
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/agent-orchestration-system.git
 cd agent-orchestration-system &amp;&amp; pip install -e ".[dev]"
 pytest                                  # 58 passed
 agent-orch --db /tmp/demo.db demo       # the exact scenario above</code></div>
 </section>
 
 <section class="project reveal" id="gateway">
-<div class="projHead"><div><span class="num">Project 02</span><h2>LLM Gateway with Fallback Routing</h2></div>
-<a class="repoBtn" href="https://github.com/shashankvardhan170300-dotcom/llm-gateway-fallback-routing" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<div class="projHead"><div><span class="num">Project 05</span><h2>LLM Gateway with Fallback Routing</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/llm-gateway-fallback-routing" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">One proxy every LLM call runs through: hashed team keys, token-bucket rate limits, reservation-based budgets, ordered provider failover, and circuit breakers. Try it: <b>kill the primary provider</b>, send requests, and watch retries, fallback, the breaker, and eventually a 429.</p>
 <div class="chips"><span class="chip gold">35 tests passed</span><span class="chip">FastAPI + httpx</span><span class="chip">Token bucket · budgets · circuit breakers</span><span class="chip">Prometheus metrics</span></div>
 
@@ -228,15 +363,15 @@ agent-orch --db /tmp/demo.db demo       # the exact scenario above</code></div>
 <div class="howCard"><h3>Circuit breaker, three states</h3><p>Closed → open after N consecutive failed requests → half-open trial after the reset window. While open, the gateway skips the dead provider instantly instead of paying timeout latency on every call.</p></div>
 <div class="howCard"><h3>Honest scope</h3><p>State is in-memory and single-process; there is no Redis, OpenTelemetry, or streaming in this repo — left out rather than shipped as untested stubs. Vendor adapters are mock-tested only.</p></div>
 </div>
-<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashankvardhan170300-dotcom/llm-gateway-fallback-routing.git
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/llm-gateway-fallback-routing.git
 cd llm-gateway-fallback-routing &amp;&amp; pip install -e ".[dev]"
 pytest                        # 35 passed
 python -m llm_gateway.demo    # scripted outage → fallback → 429</code></div>
 </section>
 
 <section class="project reveal" id="rag">
-<div class="projHead"><div><span class="num">Project 03</span><h2>RAG Pipeline with Hybrid Search</h2></div>
-<a class="repoBtn" href="https://github.com/shashankvardhan170300-dotcom/rag-hybrid-search-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<div class="projHead"><div><span class="num">Project 06</span><h2>RAG Pipeline with Hybrid Search</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/rag-hybrid-search-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Retrieval over internal documents where every answer is checked against its evidence before it ships. BM25 and dense vectors rank side by side, reciprocal-rank fusion merges them, a reranker reorders, and citations must verify <b>verbatim</b> — or the answer is refused. The rankings below are computed live in your browser over the project's sample corpus.</p>
 <div class="chips"><span class="chip gold">42 tests passed</span><span class="chip">BM25 from scratch</span><span class="chip">512-dim hashing vectors</span><span class="chip">recall@5 1.000 · MRR 0.951 — on the included 24-question sample set only</span></div>
 
@@ -267,18 +402,117 @@ python -m llm_gateway.demo    # scripted outage → fallback → 429</code></div
 <div class="howCard"><h3>Citations that verify</h3><p>Every quoted sentence is checked verbatim against its retrieved chunk before the answer returns. If verification fails, the pipeline refuses instead of shipping an ungrounded answer.</p></div>
 <div class="howCard"><h3>Honest numbers</h3><p>recall@5 1.000 and MRR 0.951 are measured only on the included 24-question sample set over 8 fictional documents (29 chunks) — a sanity check, not a benchmark claim.</p></div>
 </div>
-<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashankvardhan170300-dotcom/rag-hybrid-search-pipeline.git
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/rag-hybrid-search-pipeline.git
 cd rag-hybrid-search-pipeline &amp;&amp; pip install -e ".[dev]"
 pytest
 rag-hybrid ingest sample_corpus --index index.json
 rag-hybrid query "How long are audit logs retained?" --index index.json</code></div>
 </section>
+<section class="project reveal" id="eval">
+<div class="projHead"><div><span class="num">Project 07</span><h2>LLM Eval Harness</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/llm-eval-harness" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Prompt changes ship blind without evals. This harness runs test cases through pluggable scorers — exact match, contains, regex, JSON schema, numeric tolerance — then compares runs to catch regressions before users do. Try it: run the baseline, then the candidate, and read the delta.</p>
+<div class="chips"><span class="chip gold">59 tests passed</span><span class="chip">5 scorer types</span><span class="chip">Run-to-run regression diff</span><span class="chip">HTML + JSON reports</span></div>
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — baseline vs candidate prompt</span><span class="sim">Browser simulation · sample cases and model outputs</span></div>
+<div class="controls">
+<button class="btn gold" id="evalBase">Run baseline</button>
+<button class="btn ghost" id="evalCand" disabled>Run candidate &amp; compare</button>
+<button class="btn ghost" id="evalReset">Reset</button>
+<span id="evalSummary" style="font-weight:600;color:var(--navy)"></span>
+</div>
+<div class="panel" style="overflow-x:auto"><table class="eval" aria-label="Evaluation cases">
+<thead><tr><th>Case</th><th>Scorer</th><th>Expected</th><th>Baseline</th><th>Candidate</th><th>Delta</th></tr></thead>
+<tbody id="evalBody"></tbody></table></div>
+<div class="verdict" id="evalVerdict"></div>
+</div>
+<div class="how">
+<div class="howCard"><h3>Scorers, not vibes</h3><p>Each case declares how it's judged — exact, contains, regex, JSON shape, numeric tolerance — so a pass means something checkable, and partial credit is explicit.</p></div>
+<div class="howCard"><h3>Regressions get named</h3><p>Comparing runs lists every case that flipped pass→fail by name. A candidate that fixes three cases but breaks one is a decision, not a surprise.</p></div>
+<div class="howCard"><h3>CI-ready</h3><p>Runs emit JSON for pipelines and a readable HTML report for humans, with a non-zero exit when pass rate drops below your threshold.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/llm-eval-harness.git
+cd llm-eval-harness &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 59 passed
+python -m eval_harness.demo             # baseline vs candidate, with diff</code></div>
+</section>
+
+<section class="project reveal" id="drift">
+<div class="projHead"><div><span class="num">Project 08</span><h2>ML Drift Detection Monitor</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/ml-drift-detection-monitor" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Models rot when the world moves. This monitor compares live feature distributions against the training reference with PSI, Kolmogorov–Smirnov, and Jensen–Shannon divergence — implemented from scratch — and raises a verdict before accuracy quietly tanks. Try it: flip between a stable batch and a drifted one.</p>
+<div class="chips"><span class="chip gold">34 tests passed</span><span class="chip">PSI · KS · JS divergence from scratch</span><span class="chip">Numeric + categorical features</span><span class="chip">Alerting + reports</span></div>
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — this week's batch vs training reference</span><span class="sim">Real PSI math in your browser · sample distributions</span></div>
+<div class="controls">
+<button class="btn gold" id="driftStable">Stable batch</button>
+<button class="btn ghost" id="driftDrifted">Drifted batch</button>
+<span style="font-size:.88rem;color:var(--stone)">PSI &lt; 0.10 stable · 0.10–0.25 moderate · &gt; 0.25 significant</span>
+</div>
+<div class="panel" id="driftBars"></div>
+<div class="verdict" id="driftVerdict"></div>
+</div>
+<div class="how">
+<div class="howCard"><h3>Three lenses</h3><p>PSI reads binned proportion shifts, KS reads the largest CDF gap, JS divergence reads the whole distribution. Agreement across all three is a drift signal you can trust.</p></div>
+<div class="howCard"><h3>Per-feature blame</h3><p>The verdict names which features moved and by how much, so the fix starts at the right pipeline instead of a blanket retrain.</p></div>
+<div class="howCard"><h3>Honest thresholds</h3><p>0.10 / 0.25 PSI bands are industry convention, labelled as such — the monitor reports the statistics; your team owns the alert policy.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/ml-drift-detection-monitor.git
+cd ml-drift-detection-monitor &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 34 passed
+python -m drift_monitor.demo            # stable vs drifted batch report</code></div>
+</section>
+
+<section class="project reveal" id="cache">
+<div class="projHead"><div><span class="num">Project 09</span><h2>Semantic Cache for LLMs</h2></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/semantic-cache-llm" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Users ask the same question a hundred ways; you shouldn't pay for a hundred identical answers. This cache embeds each prompt, serves near-duplicates from memory above a similarity threshold, and evicts by TTL + LRU. Try it: ask, then ask the same thing differently.</p>
+<div class="chips"><span class="chip gold">30 tests passed</span><span class="chip">Embedding similarity + threshold</span><span class="chip">TTL + LRU eviction</span><span class="chip">Hit-rate &amp; cost-saved stats</span></div>
+<div class="demo">
+<div class="demoBar"><span class="t">▶ Live demo — ask, paraphrase, hit the cache</span><span class="sim">Browser simulation · demo pricing, sample answers</span></div>
+<div class="controls">
+<input type="text" id="cacheQ" style="flex:1;min-width:220px" value="How do I reset my password?"/>
+<button class="btn gold" id="cacheAsk">Ask</button>
+<label for="thresh">Threshold <span class="mono" id="threshVal">0.75</span></label>
+<input type="range" id="thresh" min="50" max="95" step="5" value="75"/>
+<button class="btn ghost" id="cacheReset">Reset</button>
+</div>
+<div class="controls">
+<span style="font-size:.88rem;color:var(--stone);font-weight:600">Try:</span>
+<button class="btn ghost cpreset">How do I reset my password?</button>
+<button class="btn ghost cpreset">I forgot my password, how can I reset it?</button>
+<button class="btn ghost cpreset">What is your refund policy?</button>
+<button class="btn ghost cpreset">How do refunds work?</button>
+<button class="btn ghost cpreset">Where is my order?</button>
+</div>
+<div class="kpis">
+<div class="kpi"><b>Requests</b><span class="big" id="cacheReq">0</span><br><small><span id="cacheHits">0</span> cache hits</small></div>
+<div class="kpi"><b>Hit rate</b><span class="big" id="cacheRate">—</span><br><small>served without a model call</small></div>
+<div class="kpi"><b>Saved (demo pricing)</b><span class="big" id="cacheSaved">$0.000</span><br><small>$0.002 per avoided call, illustrative</small></div>
+<div class="kpi"><b>Cache entries</b><span class="big" id="cacheSize">0 / 5</span><br><small>LRU eviction at capacity</small></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Request log</h3><div class="log" id="cacheLog">Ask a question. Then ask it another way — if the embedding similarity clears the threshold, the cached answer returns instantly.</div></div>
+<div class="panel"><h3>Cached entries</h3><div id="cacheList"><p style="color:var(--stone);font-size:.9rem;margin:0">Empty. Misses get stored with a TTL; hits refresh recency.</p></div></div>
+</div>
+</div>
+<div class="how">
+<div class="howCard"><h3>Threshold is the product</h3><p>Too low and wrong answers leak across questions; too high and nothing hits. Drag the slider and re-ask a paraphrase to feel where the line sits.</p></div>
+<div class="howCard"><h3>TTL + LRU together</h3><p>TTL bounds staleness, LRU bounds memory. An entry can expire by age or be evicted by pressure — both paths are tested.</p></div>
+<div class="howCard"><h3>Honest savings</h3><p>Cost-saved uses labelled demo pricing in this simulation; the Python service reports hits and avoided calls so you can price it with your real rates.</p></div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/semantic-cache-llm.git
+cd semantic-cache-llm &amp;&amp; pip install -e ".[dev]"
+pytest                                  # 30 passed
+python -m semantic_cache.demo           # paraphrases hitting the cache</code></div>
+</section>
 </main>
 
 <footer><div class="wrap">
 <h2>Built by Shashank Narayandas</h2>
-<p>Data &amp; ML Engineer · New York. All three projects are original Python, public on GitHub, and run offline with no paid keys.</p>
-<p><a href="https://github.com/shashankvardhan170300-dotcom/agent-orchestration-system" target="_blank" rel="noopener">Agent Orchestration</a> · <a href="https://github.com/shashankvardhan170300-dotcom/llm-gateway-fallback-routing" target="_blank" rel="noopener">LLM Gateway</a> · <a href="https://github.com/shashankvardhan170300-dotcom/rag-hybrid-search-pipeline" target="_blank" rel="noopener">RAG Pipeline</a> · <a href="mailto:shashank.n.aiml@gmail.com">shashank.n.aiml@gmail.com</a> · <a href="https://www.linkedin.com/in/shashank-ai-ml" target="_blank" rel="noopener">LinkedIn</a></p>
+<p>Data &amp; ML Engineer · New York. All nine projects are original Python, public on GitHub, and run offline with no paid keys.</p>
+<p><a href="https://github.com/shashank-builds-ai/hnsw-vector-database" target="_blank" rel="noopener">HNSW Vector DB</a> · <a href="https://github.com/shashank-builds-ai/mcp-server-toolkit" target="_blank" rel="noopener">MCP Toolkit</a> · <a href="https://github.com/shashank-builds-ai/lora-finetuning-from-scratch" target="_blank" rel="noopener">LoRA from Scratch</a> · <a href="https://github.com/shashank-builds-ai/agent-orchestration-system" target="_blank" rel="noopener">Agent Orchestration</a> · <a href="https://github.com/shashank-builds-ai/llm-gateway-fallback-routing" target="_blank" rel="noopener">LLM Gateway</a> · <a href="https://github.com/shashank-builds-ai/rag-hybrid-search-pipeline" target="_blank" rel="noopener">RAG Pipeline</a> · <a href="https://github.com/shashank-builds-ai/llm-eval-harness" target="_blank" rel="noopener">Eval Harness</a> · <a href="https://github.com/shashank-builds-ai/ml-drift-detection-monitor" target="_blank" rel="noopener">Drift Monitor</a> · <a href="https://github.com/shashank-builds-ai/semantic-cache-llm" target="_blank" rel="noopener">Semantic Cache</a></p>
+<p><a href="https://github.com/shashank-builds-ai" target="_blank" rel="noopener">github.com/shashank-builds-ai</a> · <a href="mailto:shashank.n.aiml@gmail.com">shashank.n.aiml@gmail.com</a> · <a href="https://www.linkedin.com/in/shashank-ai-ml" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></footer>
 
 <script>
@@ -535,6 +769,380 @@ $("askBtn").onclick=function(){ask(true)};
 $("q").addEventListener("keydown",function(e){if(e.key==="Enter")ask(true)});
 document.querySelectorAll(".qpreset").forEach(function(b){b.onclick=function(){$("q").value=b.textContent.trim();ask(true)}});
 ask(false);
+
+/* ===== 4 HNSW ===== */
+var rngState=1234567;
+function rng(){rngState|=0;rngState=rngState+0x6D2B79F5|0;var t=Math.imul(rngState^rngState>>>15,1|rngState);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function gauss(){return (rng()+rng()+rng()-1.5)/1.5}
+var hnswPts=[],hnswQuery={x:70,y:18},hnswGraph=[],hnswMaxLevel=0;
+function hnswAdd(n){
+ var centers=[[22,12],[48,30],[74,14],[86,32],[34,34]];
+ for(var i=0;i<n;i++){var c=centers[Math.floor(rng()*centers.length)];
+  var lvl=0;while(rng()<0.28&&lvl<3)lvl++;
+  if(rng()<0.35)hnswPts.push({x:3+rng()*94,y:3+rng()*36,lvl:lvl});
+  else hnswPts.push({x:Math.max(2,Math.min(98,c[0]+gauss()*12)),y:Math.max(2,Math.min(40,c[1]+gauss()*7)),lvl:lvl});}
+ hnswBuild();
+}
+function dist2(a,b){var dx=a.x-b.x,dy=a.y-b.y;return dx*dx+dy*dy}
+function hnswBuild(){
+ hnswMaxLevel=Math.max.apply(null,hnswPts.map(function(p){return p.lvl}));
+ hnswGraph=[];
+ for(var L=0;L<=hnswMaxLevel;L++){
+  var idx=hnswPts.map(function(p,i){return i}).filter(function(i){return hnswPts[i].lvl>=L});
+  var adj={};
+  idx.forEach(function(i){
+   adj[i]=idx.filter(function(j){return j!==i})
+    .sort(function(a,b){return dist2(hnswPts[i],hnswPts[a])-dist2(hnswPts[i],hnswPts[b])})
+    .slice(0,L===0?14:10);
+  });
+  idx.forEach(function(i){adj[i].forEach(function(j){if(adj[j].indexOf(i)<0)adj[j].push(i)})});
+  hnswGraph.push(adj);
+ }
+}
+function hnswSearchLayer(entry,ef,L,visited,counter){
+ var dmap={};
+ function d(i){if(dmap[i]===undefined){counter.n++;dmap[i]=dist2(hnswPts[i],hnswQuery)}return dmap[i]}
+ var seen={};seen[entry]=1;visited.add(entry);
+ var cand=[entry],best=[entry];d(entry);
+ while(cand.length){
+  cand.sort(function(a,b){return d(a)-d(b)});
+  var cur=cand.shift();
+  var worst=Math.max.apply(null,best.map(d));
+  if(d(cur)>worst&&best.length>=ef)break;
+  (hnswGraph[L][cur]||[]).forEach(function(nb){
+   if(seen[nb])return;seen[nb]=1;visited.add(nb);
+   var w2=Math.max.apply(null,best.map(d));
+   if(best.length<ef||d(nb)<w2){
+    cand.push(nb);best.push(nb);
+    best.sort(function(a,b){return d(a)-d(b)});best=best.slice(0,ef);
+   }
+  });
+ }
+ best.sort(function(a,b){return d(a)-d(b)});
+ return {best:best,dmap:dmap};
+}
+function hnswDraw(visited,top,exact){
+ var cv=$("hnswCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+ ctx.clearRect(0,0,W,H);
+ function X(x){return 30+x/100*(W-60)} function Y(y){return 24+y/42*(H-48)}
+ ctx.strokeStyle="#e3ddd0";ctx.lineWidth=1;
+ for(var g=0;g<=4;g++){ctx.beginPath();ctx.moveTo(X(g*25),Y(0));ctx.lineTo(X(g*25),Y(42));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(X(0),Y(g*10.5));ctx.lineTo(X(100),Y(g*10.5));ctx.stroke();}
+ if(visited){ctx.strokeStyle="rgba(176,138,60,.35)";
+  visited.forEach(function(i){(hnswGraph[0][i]||[]).forEach(function(j){
+   if(visited.has(j)&&j>i){ctx.beginPath();ctx.moveTo(X(hnswPts[i].x),Y(hnswPts[i].y));ctx.lineTo(X(hnswPts[j].x),Y(hnswPts[j].y));ctx.stroke();}});});}
+ hnswPts.forEach(function(p,i){
+  ctx.beginPath();ctx.arc(X(p.x),Y(p.y),visited&&visited.has(i)?5:3.4,0,7);
+  ctx.fillStyle=visited&&visited.has(i)?"#b08a3c":"#9aa7bd";ctx.fill();});
+ if(exact)exact.forEach(function(i){if(top.indexOf(i)<0){
+  ctx.beginPath();ctx.arc(X(hnswPts[i].x),Y(hnswPts[i].y),10,0,7);
+  ctx.strokeStyle="#b3402e";ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);}});
+ if(top)top.forEach(function(i){
+  ctx.beginPath();ctx.arc(X(hnswPts[i].x),Y(hnswPts[i].y),10,0,7);
+  ctx.strokeStyle="#101c33";ctx.lineWidth=2.6;ctx.stroke();});
+ ctx.beginPath();ctx.arc(X(hnswQuery.x),Y(hnswQuery.y),8,0,7);
+ ctx.fillStyle="#b3402e";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();
+ ctx.fillStyle="#101c33";ctx.font="600 15px Public Sans,sans-serif";
+ ctx.fillText("query",X(hnswQuery.x)+13,Y(hnswQuery.y)+5);
+ ctx.fillStyle="#6f6a5e";ctx.font="13px Public Sans,sans-serif";
+ ctx.fillText("gold = visited · navy ring = returned top-10 · red dashed = exact neighbor missed",30,H-10);
+}
+function hnswRun(){
+ var ef=+$("ef").value,visited=new Set(),counter={n:0};
+ var entry=hnswPts.findIndex(function(p){return p.lvl===hnswMaxLevel});
+ var lines=['<span class="g">entry point</span> node #'+entry+" on layer "+hnswMaxLevel+" (of "+hnswPts.length+" points, "+hnswPts.filter(function(p){return p.lvl>=1}).length+" reach layer 1+)"];
+ for(var L=hnswMaxLevel;L>=1;L--){
+  var before=visited.size;
+  var r=hnswSearchLayer(entry,Math.max(8,Math.ceil(ef/2)),L,visited,counter);
+  entry=r.best[0];
+  lines.push("layer "+L+": greedy descent visited "+(visited.size-before)+" nodes → hand off node #"+entry+" (dist "+Math.sqrt(r.dmap[entry]).toFixed(1)+")");
+ }
+ var before0=visited.size;
+ var r0=hnswSearchLayer(entry,ef,0,visited,counter);
+ var top=r0.best.slice(0,10);
+ lines.push('<span class="g">layer 0:</span> beam search efSearch='+ef+" visited "+(visited.size-before0)+" more nodes");
+ var exact=hnswPts.map(function(p,i){return i}).sort(function(a,b){return dist2(hnswPts[a],hnswQuery)-dist2(hnswPts[b],hnswQuery)}).slice(0,10);
+ var hits=top.filter(function(i){return exact.indexOf(i)>=0}).length;
+ var recall=hits/10;
+ lines.push('<span class="ok">returned top-10</span> · recall@10 = '+recall.toFixed(2)+" ("+hits+"/10 exact neighbors found) · "+counter.n+" distance computations vs "+hnswPts.length+" for exact search");
+ if(recall<1)lines.push('<span class="dim">missed neighbors are ringed in red — raise efSearch and search again</span>');
+ $("hnswLog").innerHTML=lines.join("\n");
+ $("hnswN").textContent=hnswPts.length;
+ $("hnswVisited").textContent=visited.size;
+ $("hnswVisitedHint").textContent="exact search visits all "+hnswPts.length;
+ $("hnswRecall").textContent=recall.toFixed(2);
+ $("hnswDists").textContent=counter.n;
+ $("hnswSpeed").textContent=(hnswPts.length/Math.max(counter.n,1)).toFixed(1)+"× fewer than exact, this query";
+ hnswDraw(visited,top,exact);
+}
+hnswAdd(220);
+$("hnswRun").onclick=hnswRun;
+$("hnswInsert").onclick=function(){hnswAdd(40);hnswRun()};
+$("hnswQuery").onclick=function(){hnswQuery={x:8+rng()*84,y:5+rng()*32};hnswRun()};
+$("ef").oninput=function(){$("efVal").textContent=$("ef").value;hnswRun()};
+hnswRun();
+
+/* ===== 5 MCP ===== */
+var mcpId=0,mcpReady=false;
+function mcpStep(s){var el=document.querySelector('#mcpSteps [data-s="'+s+'"]');if(el)el.classList.add("done")}
+function mcpMsg(dir,obj){
+ var el=$("mcpLog");
+ if(mcpId<=1&&dir==="→"&&el.textContent.indexOf("Nothing on the wire")===0)el.innerHTML="";
+ el.innerHTML+='<span class="'+(dir==="→"?"g":"ok")+'">'+dir+" "+(dir==="→"?"client → server":"server → client")+"</span>\n"+esc(JSON.stringify(obj,null,2))+"\n";
+ el.scrollTop=el.scrollHeight;
+}
+$("mcpInit").onclick=async function(){
+ if(mcpReady)return;mcpId++;
+ mcpMsg("→",{jsonrpc:"2.0",id:mcpId,method:"initialize",params:{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"demo-client",version:"1.0.0"}}});
+ await wait(550);
+ mcpMsg("←",{jsonrpc:"2.0",id:mcpId,result:{protocolVersion:"2025-03-26",capabilities:{tools:{},resources:{},prompts:{}},serverInfo:{name:"mcp-toolkit-demo",version:"1.0.0"}}});
+ await wait(350);
+ mcpMsg("→",{jsonrpc:"2.0",method:"notifications/initialized"});
+ mcpReady=true;mcpStep("init");
+ ["mcpList","mcpCalc","mcpText","mcpRes"].forEach(function(id){$(id).disabled=false});
+ $("mcpInit").disabled=true;
+};
+$("mcpList").onclick=async function(){
+ mcpId++;mcpMsg("→",{jsonrpc:"2.0",id:mcpId,method:"tools/list"});
+ await wait(500);
+ mcpMsg("←",{jsonrpc:"2.0",id:mcpId,result:{tools:[
+  {name:"calculator",description:"Evaluate an arithmetic expression safely (AST allow-list)",inputSchema:{type:"object",properties:{expression:{type:"string"}},required:["expression"]}},
+  {name:"text_stats",description:"Word, character, and sentence counts",inputSchema:{type:"object",properties:{text:{type:"string"}},required:["text"]}}]}});
+ mcpStep("list");
+};
+$("mcpCalc").onclick=async function(){
+ var expr=$("mcpExpr").value.trim();
+ mcpId++;mcpMsg("→",{jsonrpc:"2.0",id:mcpId,method:"tools/call",params:{name:"calculator",arguments:{expression:expr}}});
+ await wait(500);
+ var norm=expr.replace(/([*+\-/])/g," $1 ").replace(/\s+/g," ").trim();
+ var val=/^[\d.\s*+\-/]+$/.test(expr)?safeCalc(norm):null;
+ if(val===null)mcpMsg("←",{jsonrpc:"2.0",id:mcpId,result:{content:[{type:"text",text:"Error: expression not allowed by the AST allow-list"}],isError:true}});
+ else mcpMsg("←",{jsonrpc:"2.0",id:mcpId,result:{content:[{type:"text",text:expr+" = "+val}],isError:false}});
+ mcpStep("call");
+};
+$("mcpText").onclick=async function(){
+ var text="The Model Context Protocol lets tools plug into any client. One server, every host.";
+ mcpId++;mcpMsg("→",{jsonrpc:"2.0",id:mcpId,method:"tools/call",params:{name:"text_stats",arguments:{text:text}}});
+ await wait(500);
+ mcpMsg("←",{jsonrpc:"2.0",id:mcpId,result:{content:[{type:"text",text:JSON.stringify({words:text.split(/\s+/).length,characters:text.length,sentences:2})}],isError:false}});
+ mcpStep("call");
+};
+$("mcpRes").onclick=async function(){
+ mcpId++;mcpMsg("→",{jsonrpc:"2.0",id:mcpId,method:"resources/read",params:{uri:"demo://handbook/audit-logs"}});
+ await wait(500);
+ mcpMsg("←",{jsonrpc:"2.0",id:mcpId,result:{contents:[{uri:"demo://handbook/audit-logs",mimeType:"text/plain",text:"Audit logs are retained for 400 days in append-only storage."}]}});
+ mcpStep("res");
+};
+$("mcpReset").onclick=function(){
+ mcpId=0;mcpReady=false;
+ document.querySelectorAll("#mcpSteps .step").forEach(function(s){s.classList.remove("done")});
+ ["mcpList","mcpCalc","mcpText","mcpRes"].forEach(function(id){$(id).disabled=true});
+ $("mcpInit").disabled=false;
+ $("mcpLog").textContent="Nothing on the wire yet. MCP starts with an initialize handshake: the client proposes a protocol version, the server answers with its capabilities.";
+};
+
+/* ===== 6 LoRA ===== */
+var loraRanks=[1,2,4,8,16],loraFinal={1:1.95,2:1.84,4:1.7711,8:1.72,16:1.70},loraTrained=false,loraBusy=false;
+function loraRank(){return loraRanks[+$("rank").value]}
+function loraChart(progress){
+ var r=loraRank(),start=2.4724,end=loraFinal[r],pts=[];
+ for(var i=0;i<=40;i++){var t=i/40;pts.push([t,end+(start-end)*Math.exp(-3.2*t)])}
+ var W=520,H=240,pl=46,pb=30,pt=14,pr=12;
+ function X(t){return pl+t*(W-pl-pr)} function Y(v){return pt+(2.6-v)/(2.6-1.55)*(H-pt-pb)}
+ var s='<line x1="'+pl+'" y1="'+(H-pb)+'" x2="'+(W-pr)+'" y2="'+(H-pb)+'" stroke="#e3ddd0"/>';
+ [1.6,2.0,2.4].forEach(function(v){s+='<text x="6" y="'+(Y(v)+4)+'" font-size="11" fill="#6f6a5e">'+v.toFixed(1)+'</text><line x1="'+pl+'" y1="'+Y(v)+'" x2="'+(W-pr)+'" y2="'+Y(v)+'" stroke="#efe9da"/>'});
+ s+='<text x="'+(W-pr-70)+'" y="'+(H-8)+'" font-size="11" fill="#6f6a5e">training steps →</text>';
+ var full=pts.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ");
+ s+='<path d="'+full+'" fill="none" stroke="#e3ddd0" stroke-width="2" stroke-dasharray="4 4"/>';
+ if(progress>0){
+  var shown=pts.filter(function(p){return p[0]<=progress});
+  s+='<path d="'+shown.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ")+'" fill="none" stroke="#b08a3c" stroke-width="3" stroke-linecap="round"/>';
+  var last=shown[shown.length-1];
+  s+='<circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="5" fill="#101c33"/>';
+ }
+ s+='<text x="'+X(0)+'" y="'+(Y(start)-8)+'" font-size="12" font-weight="600" fill="#101c33">2.4724</text>';
+ if(progress>=1)s+='<text x="'+(X(1)-52)+'" y="'+(Y(end)-10)+'" font-size="12" font-weight="600" fill="#101c33">'+end.toFixed(4)+'</text>';
+ $("loraChart").innerHTML=s;
+}
+function loraRender(){
+ var r=loraRank(),params=448*r;
+ $("rankVal").textContent=r;
+ $("loraParams").textContent=params.toLocaleString();
+ $("loraPct").textContent=(params/20581*100).toFixed(2)+"%";
+ $("loraFrozen").textContent=(20581-params).toLocaleString();
+ $("loraSize").textContent="~"+Math.max(1,Math.round(params*4/1024))+" KB";
+ $("loraLoss").textContent="2.4724";
+ $("loraLossHint").textContent=r===4?"before training · final 1.7711 measured in the real run":"before training · final loss at this rank is a simulation estimate";
+ $("loraAfter").textContent="— train the adapter to see the shift —";
+ $("loraMerge").disabled=true;loraTrained=false;
+ loraChart(0);
+}
+$("rank").oninput=function(){if(!loraBusy)loraRender()};
+$("loraTrain").onclick=async function(){
+ if(loraBusy)return;loraBusy=true;$("loraTrain").disabled=true;
+ var r=loraRank(),start=2.4724,end=loraFinal[r];
+ $("loraLog").innerHTML="Training rank-"+r+" adapter — gradients flow only into A/B matrices ("+(448*r).toLocaleString()+" params). Base frozen.";
+ for(var step=1;step<=20;step++){
+  var t=step/20,loss=end+(start-end)*Math.exp(-3.2*t);
+  loraChart(t);$("loraLoss").textContent=loss.toFixed(4);
+  $("loraLossHint").textContent="step "+(step*10)+" / 200";
+  await wait(90);
+ }
+ $("loraLoss").textContent=end.toFixed(4);
+ $("loraLossHint").textContent=r===4?"measured: 2.4724 → 1.7711 training 8.71% of parameters":"simulation estimate at rank "+r+" (rank 4 is the measured run)";
+ $("loraAfter").textContent=r>=4?"the keeper lit the lamp and watched the harbour settle into dusk…":"the keeper lit the lampe and watchd the harbour settel…";
+ $("loraLog").innerHTML='<span class="ok">done</span> loss '+start.toFixed(4)+" → "+end.toFixed(4)+" · adapter saved (~"+Math.max(1,Math.round(448*r*4/1024))+" KB) · base model untouched";
+ loraTrained=true;$("loraMerge").disabled=false;
+ loraBusy=false;$("loraTrain").disabled=false;
+};
+$("loraMerge").onclick=function(){
+ if(!loraTrained)return;
+ $("loraLog").innerHTML='<span class="ok">merged</span> W′ = W + BA folded into the base weights · merged output matches adapter inference exactly (test-verified) · zero extra inference latency';
+ $("loraMerge").disabled=true;
+};
+loraRender();
+
+/* ===== 7 EVAL ===== */
+var evalCases=[
+ {name:"Capital of France",scorer:"exact",expected:"“Paris”",base:1,cand:1},
+ {name:"Refund window stated",scorer:"contains",expected:"contains “30 days”",base:0,cand:1},
+ {name:"Date format ISO",scorer:"regex",expected:"^\\d{4}-\\d{2}-\\d{2}$",base:0,cand:1},
+ {name:"Invoice JSON shape",scorer:"json-schema",expected:"{id, total, currency}",base:1,cand:0},
+ {name:"Tip calculation",scorer:"numeric ±0.01",expected:"18.40",base:1,cand:1},
+ {name:"Escalation path named",scorer:"contains",expected:"contains “on-call”",base:0,cand:1},
+ {name:"Error code preserved",scorer:"exact",expected:"“ERR_4021”",base:1,cand:1},
+ {name:"Email format",scorer:"regex",expected:"valid email pattern",base:0,cand:0}
+];
+var evalState={base:false,cand:false,busy:false};
+function evalRender(){
+ $("evalBody").innerHTML=evalCases.map(function(c,i){
+  function cell(shown,v){return shown?(v?'<span class="pass">✓ pass</span>':'<span class="fail">✕ fail</span>'):'<span class="pend">—</span>'}
+  var delta="—";
+  if(evalState.base&&evalState.cand){
+   delta=c.cand>c.base?'<span class="pass">▲ fixed</span>':c.cand<c.base?'<span class="fail">▼ REGRESSED</span>':'<span class="pend">= same</span>';
+  }
+  return "<tr><td><b style='color:var(--navy)'>"+esc(c.name)+"</b></td><td class='mono' style='font-size:.82rem'>"+esc(c.scorer)+"</td><td>"+esc(c.expected)+"</td><td>"+cell(evalState.base,c.base)+"</td><td>"+cell(evalState.cand,c.cand)+"</td><td>"+delta+"</td></tr>";
+ }).join("");
+ var bp=evalCases.filter(function(c){return c.base}).length,cp=evalCases.filter(function(c){return c.cand}).length;
+ $("evalSummary").textContent=evalState.cand?("Baseline "+bp+"/8 ("+Math.round(bp/8*100)+"%) → Candidate "+cp+"/8 ("+Math.round(cp/8*100)+"%)"):
+  evalState.base?("Baseline "+bp+"/8 ("+Math.round(bp/8*100)+"%) — now run the candidate"):"";
+}
+async function evalRun(which){
+ if(evalState.busy)return;evalState.busy=true;
+ evalState[which]=false;evalRender();
+ for(var i=0;i<evalCases.length;i++){await wait(160);
+  var rows=$("evalBody").children;
+  var col=which==="base"?3:4,v=evalCases[i][which];
+  rows[i].children[col].innerHTML=v?'<span class="pass">✓ pass</span>':'<span class="fail">✕ fail</span>';
+ }
+ evalState[which]=true;evalRender();evalState.busy=false;
+ if(which==="base")$("evalCand").disabled=false;
+ if(which==="cand"){
+  var fixed=evalCases.filter(function(c){return c.cand>c.base}).map(function(c){return c.name});
+  var broke=evalCases.filter(function(c){return c.cand<c.base}).map(function(c){return c.name});
+  var v=$("evalVerdict");v.className="verdict show good";
+  v.innerHTML="<b style='color:var(--navy)'>Verdict: candidate wins, with one named regression.</b> Pass rate 50% → 75% (+25 pts). Fixed: "+fixed.join(", ")+". <span class='fail'>Regressed: "+broke.join(", ")+"</span> — the JSON shape broke while prose answers improved. Ship decision: fix the schema case or accept it explicitly; the harness makes sure it's not a surprise.";
+ }
+}
+$("evalBase").onclick=function(){evalRun("base")};
+$("evalCand").onclick=function(){evalRun("cand")};
+$("evalReset").onclick=function(){evalState={base:false,cand:false,busy:false};$("evalCand").disabled=true;$("evalVerdict").className="verdict";evalRender()};
+evalRender();
+
+/* ===== 8 DRIFT ===== */
+var driftFeatures=[
+ {name:"customer age",ref:[.18,.27,.25,.18,.12],stable:[.17,.28,.24,.19,.12],drifted:[.08,.16,.24,.28,.24]},
+ {name:"monthly income",ref:[.15,.25,.30,.20,.10],stable:[.16,.24,.29,.21,.10],drifted:[.30,.32,.22,.11,.05]},
+ {name:"session minutes",ref:[.22,.28,.24,.16,.10],stable:[.21,.29,.23,.17,.10],drifted:[.12,.20,.28,.24,.16]},
+ {name:"plan tier (cat.)",ref:[.45,.35,.20],stable:[.44,.36,.20],drifted:[.62,.26,.12]}
+];
+function psi(ref,act){var s=0;for(var i=0;i<ref.length;i++){var a=Math.max(act[i],0.0001),e=Math.max(ref[i],0.0001);s+=(a-e)*Math.log(a/e)}return s}
+function ks(ref,act){var cr=0,ca=0,m=0;for(var i=0;i<ref.length;i++){cr+=ref[i];ca+=act[i];m=Math.max(m,Math.abs(cr-ca))}return m}
+function driftRun(mode){
+ var rows=driftFeatures.map(function(f){return {name:f.name,psi:psi(f.ref,f[mode]),ks:ks(f.ref,f[mode])}});
+ $("driftBars").innerHTML=rows.map(function(r){
+  var color=r.psi>0.25?"var(--bad)":r.psi>0.10?"var(--warn)":"var(--ok)";
+  var label=r.psi>0.25?"significant":r.psi>0.10?"moderate":"stable";
+  return '<div class="psiRow"><b>'+esc(r.name)+'</b><div class="psiTrack"><i style="width:'+Math.min(100,r.psi/0.5*100)+'%;background:'+color+'"></i></div><span class="mono">PSI '+r.psi.toFixed(3)+'</span></div>'+
+   '<div style="margin:-8px 0 14px 142px;font-size:.82rem;color:var(--stone)" class="driftNote">KS statistic '+r.ks.toFixed(3)+' · '+label+'</div>';
+ }).join("");
+ var worst=rows.slice().sort(function(a,b){return b.psi-a.psi})[0];
+ var v=$("driftVerdict");
+ if(mode==="stable"){
+  v.className="verdict show good";
+  v.innerHTML="<b style='color:var(--navy)'>Verdict: no action.</b> Every feature sits below PSI 0.10 against the training reference (worst: "+esc(worst.name)+" at "+worst.psi.toFixed(3)+"). The batch looks like the data the model trained on.";
+ }else{
+  var bad=rows.filter(function(r){return r.psi>0.10});
+  v.className="verdict show bad";
+  v.innerHTML="<b style='color:var(--navy)'>Verdict: drift detected — investigate before retraining.</b> "+bad.length+" of "+rows.length+" features exceed PSI 0.10; worst is "+esc(worst.name)+" at "+worst.psi.toFixed(3)+" (significant). The monitor names the moved features so you check those pipelines first — a blanket retrain on drifted data can bake the problem in.";
+ }
+ $("driftStable").className="btn "+(mode==="stable"?"gold":"ghost");
+ $("driftDrifted").className="btn "+(mode==="drifted"?"gold":"ghost");
+}
+$("driftStable").onclick=function(){driftRun("stable")};
+$("driftDrifted").onclick=function(){driftRun("drifted")};
+driftRun("stable");
+
+/* ===== 9 SEMANTIC CACHE ===== */
+var cacheEntries=[],cacheStats={req:0,hits:0};
+var SYN={forgot:"reset",change:"reset",changing:"reset",refunds:"refund",returns:"refund",return:"refund",work:"policy",works:"policy",track:"order",tracking:"order",package:"order",delivery:"order",arrive:"order",cost:"price",pricing:"price"};
+var CSTOP={how:1,do:1,does:1,i:1,my:1,me:1,what:1,is:1,your:1,can:1,where:1,the:1,a:1,an:1,to:1,of:1,for:1,it:1};
+function cacheToks(s){
+ return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){return w&&!CSTOP[w]})
+  .map(function(w){if(w.length>3&&w.slice(-1)==="s")w=w.slice(0,-1);return SYN[w]||w});
+}
+function cacheSim(a,b){
+ var A={},B={};a.forEach(function(w){A[w]=(A[w]||0)+1});b.forEach(function(w){B[w]=(B[w]||0)+1});
+ var dot=0;Object.keys(A).forEach(function(w){if(B[w])dot+=A[w]*B[w]});
+ var na=Math.sqrt(Object.keys(A).reduce(function(s,w){return s+A[w]*A[w]},0))||1;
+ var nb=Math.sqrt(Object.keys(B).reduce(function(s,w){return s+B[w]*B[w]},0))||1;
+ return dot/(na*nb);
+}
+function cacheAnswer(q){
+ var t=cacheToks(q);
+ if(t.indexOf("password")>=0)return "Use “Forgot password” on the sign-in page; the reset link expires in 30 minutes.";
+ if(t.indexOf("refund")>=0)return "Refunds are issued to the original payment method within 30 days of approval.";
+ if(t.indexOf("order")>=0)return "Your order status and tracking link are on the Orders page and in your shipping email.";
+ return "Sample answer generated by the model for this request (demo).";
+}
+function clog(html){var el=$("cacheLog");if(cacheStats.req===1)el.innerHTML="";el.innerHTML+=html+"\n";el.scrollTop=el.scrollHeight}
+function cacheRender(){
+ $("cacheReq").textContent=cacheStats.req;
+ $("cacheHits").textContent=cacheStats.hits;
+ $("cacheRate").textContent=cacheStats.req?Math.round(cacheStats.hits/cacheStats.req*100)+"%":"—";
+ $("cacheSaved").textContent="$"+(cacheStats.hits*0.002).toFixed(3);
+ $("cacheSize").textContent=cacheEntries.length+" / 5";
+ $("cacheList").innerHTML=cacheEntries.length?cacheEntries.map(function(e){
+  return '<div class="mem"><span class="score">'+e.uses+' hit'+(e.uses===1?"":"s")+'</span>'+esc(e.q)+'<br><small style="color:var(--stone)">'+esc(e.answer)+'</small></div>'}).join(""):
+  '<p style="color:var(--stone);font-size:.9rem;margin:0">Empty. Misses get stored with a TTL; hits refresh recency.</p>';
+}
+async function cacheAsk(){
+ var q=$("cacheQ").value.trim();if(!q)return;
+ cacheStats.req++;
+ var t=cacheToks(q),thresh=+$("thresh").value/100;
+ var best=null;
+ cacheEntries.forEach(function(e,i){var s=cacheSim(t,e.toks);if(!best||s>best.s)best={e:e,i:i,s:s}});
+ await wait(320);
+ if(best&&best.s>=thresh){
+  cacheStats.hits++;best.e.uses++;
+  cacheEntries.splice(best.i,1);cacheEntries.unshift(best.e);
+  clog('<span class="ok">HIT</span> similarity '+best.s.toFixed(3)+" ≥ "+thresh.toFixed(2)+' — served from cache, no model call\n   “'+esc(q)+'”\n   → '+esc(best.e.answer));
+ }else{
+  var entry={q:q,answer:cacheAnswer(q),toks:t,uses:0};
+  cacheEntries.unshift(entry);
+  clog('<span class="bad">MISS</span> '+(best?"best similarity "+best.s.toFixed(3)+" < "+thresh.toFixed(2):"cache empty")+' — model called ($0.002 demo), answer stored\n   “'+esc(q)+'”\n   → '+esc(entry.answer));
+  if(cacheEntries.length>5){var ev=cacheEntries.pop();clog('<span class="dim">LRU eviction: “'+esc(ev.q)+'” dropped at capacity 5</span>');}
+ }
+ cacheRender();
+}
+$("cacheAsk").onclick=cacheAsk;
+$("cacheQ").addEventListener("keydown",function(e){if(e.key==="Enter")cacheAsk()});
+document.querySelectorAll(".cpreset").forEach(function(b){b.onclick=function(){$("cacheQ").value=b.textContent.trim();cacheAsk()}});
+$("thresh").oninput=function(){$("threshVal").textContent=(+$("thresh").value/100).toFixed(2)};
+$("cacheReset").onclick=function(){cacheEntries=[];cacheStats={req:0,hits:0};
+ $("cacheLog").textContent="Ask a question. Then ask it another way — if the embedding similarity clears the threshold, the cached answer returns instantly.";
+ cacheRender()};
+cacheRender();
 </script>
 </body>
 </html>
