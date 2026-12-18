@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>Nine AI Systems. Built From Scratch. Running Live. — Shashank Narayandas</title>
+<title>24 Systems. Built From Scratch. Running Live. — Shashank Narayandas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,650&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -476,6 +476,12 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 .log .g{color:var(--accent2)}
 .demoBar::after{box-shadow:0 0 14px rgba(212,0,0,.85)}
 .layerPlate.top{box-shadow:0 30px 50px -22px rgba(0,0,0,.9),0 0 44px -12px rgba(212,0,0,.65),inset 0 1px 0 rgba(245,245,240,.2)}
+/* NEW-CATEGORIES-CSS */
+.catHead{padding:120px 0 10px}.catHead h2{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:800}
+.catHead p{color:var(--muted);max-width:72ch}.catDocs{display:inline-block;margin-top:10px;font-weight:700}
+.simBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.simLog{background:rgba(245,245,240,.04);border:1px solid var(--line);border-radius:14px;padding:16px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;min-height:150px;white-space:pre-wrap;color:#e8e8e2}
+.simLog .ok{color:#7ee2a0}.simLog .warn{color:var(--amber)}.simLog .bad{color:var(--accent2)}
 </style>
 <noscript><style>.reveal,.reveal .projHead,.reveal .sub,.reveal .chips,.reveal .demo,.reveal .how,.reveal .runIt{opacity:1;transform:none;filter:none}.hero::before,.hero::after{display:none}</style></noscript>
 </head>
@@ -486,8 +492,8 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 <svg class="nodes" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(245,245,240,.5)" stroke-width="1" opacity=".55"><path d="M80 420 L320 240 L560 340 L820 150 L1100 260" fill="none"/><path d="M320 240 L520 90 L820 150" fill="none"/><path d="M560 340 L760 430 L1100 260" fill="none"/></g><g fill="#d40000"><circle cx="80" cy="420" r="5"/><circle cx="320" cy="240" r="7"/><circle cx="560" cy="340" r="5"/><circle cx="820" cy="150" r="8"/><circle cx="1100" cy="260" r="5"/><circle cx="520" cy="90" r="4"/><circle cx="760" cy="430" r="4"/></g></svg>
 <div class="wrap"><div class="heroGrid"><div class="heroMain">
 <p class="eyebrow">Shashank Narayandas · Data &amp; ML Engineer</p>
-<h1>Nine AI systems.<br/>Built <em>from scratch.</em><br/>Running <em>live.</em></h1>
-<p class="lede">I built these nine projects from scratch in Python — from a hand-written HNSW vector database, an MCP server, and LoRA fine-tuning with my own autodiff engine, to agent orchestration, an LLM gateway, hybrid-search RAG, an eval harness, drift detection, and a semantic cache. Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
+<h1>24 systems.<br/>Built <em>from scratch.</em><br/>Running <em>live.</em></h1>
+<p class="lede">I built these 24 projects from scratch in Python — nine AI systems (HNSW vector database, MCP server, LoRA fine-tuning, agent orchestration, LLM gateway, hybrid-search RAG, eval harness, drift detection, semantic cache), plus banking &amp; IAM, healthcare, and hardware/chip systems. Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
 
 <div class="flapBoard" aria-label="Keywords: agents, RAG, vector database, MCP, LoRA, evals, gateway, drift, cache">
 <span class="flapLabel">Now building</span>
@@ -504,10 +510,13 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 <a href="#eval">Eval Harness</a>
 <a href="#drift">Drift Monitor</a>
 <a href="#cache">Semantic Cache</a>
+<a href="#banking-iam">Banking &amp; IAM</a>
+<a href="#healthcare">Healthcare</a>
+<a href="#hardware-chip">Hardware &amp; Chip</a>
 </nav>
 <div class="heroStats">
-<div class="stat"><b>390</b><span>tests passing across the 9 repos</span></div>
-<div class="stat"><b>9</b><span>original Python systems, public on GitHub</span></div>
+<div class="stat"><b>1,301</b><span>tests passing across the 24 repos</span></div>
+<div class="stat"><b>24</b><span>original Python systems, public on GitHub</span></div>
 <div class="stat"><b>0</b><span>paid API keys needed to run them</span></div>
 </div>
 <p class="note">Honesty note: the demos on this page are interactive simulations of the Python systems, running in your browser with sample data — not the live backends. The real code, tests, and Dockerfiles are in the linked GitHub repos.</p>
@@ -870,11 +879,226 @@ cd semantic-cache-llm &amp;&amp; pip install -e ".[dev]"
 pytest                                  # 30 passed
 python -m semantic_cache.demo           # paraphrases hitting the cache</code></div>
 </section>
+<!-- NEW-CATEGORIES-START -->
+<section class="catHead reveal" id="banking-iam"><p class="eyebrow">Category · Money + Identity</p><h2>Banking &amp; IAM</h2><p>Systems that move money and decide who is allowed to: real-time fraud scoring, a double-entry ledger that always balances, an AWS-IAM-style policy engine, and adaptive MFA risk scoring. Synthetic data only.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/banking-iam.md" target="_blank" rel="noopener">Detailed documentation — Banking &amp; IAM ↗</a></section>
+<section class="project reveal" id="fraud" data-idx="10">
+<div class="projHead"><div><span class="num">Project 10 · Banking &amp; IAM</span><h2>Catch the Fraud Before It Settles</h2><p class="projName">Banking Transaction Fraud Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/banking-transaction-fraud-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Streaming transaction scoring with velocity windows, impossible-travel detection, amount z-scores and reason codes on every decision — allow, review, or block in milliseconds.</p>
+<div class="chips"><span class="chip gold">55 tests passed</span><span class="chip">Precision 0.942 · Recall 0.916 (synthetic holdout)</span><span class="chip">Idempotent events</span><span class="chip">Reason codes</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score a transaction stream</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;txn_8812  $42.10  grocery  NYC  device known \u2192 score 38  ALLOW&quot;, &quot;ok&quot;], [&quot;txn_8813  $1.00  digital goods  device NEW \u2192 card-testing pattern +260&quot;, &quot;warn&quot;], [&quot;txn_8814  $1.00  digital goods  40s later \u2192 velocity 1m spike +310&quot;, &quot;warn&quot;], [&quot;txn_8815  $890.00  electronics  London, 22 min after NYC txn \u2192 IMPOSSIBLE_TRAVEL +480&quot;, &quot;bad&quot;], [&quot;decision: score 912/1000 \u2192 BLOCK \u00b7 reasons: IMPOSSIBLE_TRAVEL, CARD_TESTING_PATTERN, DEVICE_CHANGE&quot;, &quot;bad&quot;], [&quot;duplicate txn_8815 replayed \u2192 deduped by transaction ID, no double decision&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Precision (block)</b><span class="big">0.942</span><br><small>synthetic holdout</small></div><div class="kpi"><b>Recall (flagged)</b><span class="big">0.988</span><br><small>synthetic holdout</small></div><div class="kpi"><b>F1 (block)</b><span class="big">0.929</span><br><small>seed 1234 holdout</small></div></div>
+<div class="simLog">Press “Run simulation” — watch velocity, travel and amount signals combine into a decision.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/banking-transaction-fraud-engine.git
+cd banking-transaction-fraud-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 55 tests</code></div>
+</section>
+<section class="project reveal" id="ledger" data-idx="11">
+<div class="projHead"><div><span class="num">Project 11 · Banking &amp; IAM</span><h2>Every Debit Has Its Credit</h2><p class="projName">Double-Entry Ledger Core</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/double-entry-ledger-core" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Bank-grade ledger: balanced journal entries or rejection, atomic idempotent transfers, holds and reversals that never mutate history, point-in-time balances.</p>
+<div class="chips"><span class="chip gold">60 tests passed</span><span class="chip">Property tests: always balances</span><span class="chip">Idempotency keys</span><span class="chip">Reversals, never edits</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — post transfers and a reversal</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;open acct A $1,000 \u00b7 acct B $250&quot;, &quot;&quot;], [&quot;transfer A\u2192B $300  key=tx-1 \u2192 journal #101 balanced \u2713&quot;, &quot;ok&quot;], [&quot;transfer A\u2192B $300  key=tx-1 (retry) \u2192 same journal #101, no double-post&quot;, &quot;ok&quot;], [&quot;transfer B\u2192A $999 \u2192 REJECTED insufficient funds&quot;, &quot;bad&quot;], [&quot;hold on A $200 \u2192 available $500, posted $700&quot;, &quot;warn&quot;], [&quot;reverse journal #101 \u2192 new entry #104, history untouched&quot;, &quot;ok&quot;], [&quot;trial balance: debits = credits \u2713 ledger balances&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">60</span><br><small>incl. seeded property tests</small></div><div class="kpi"><b>Throughput</b><span class="big">3.1k–7.1k/s</span><br><small>transfers, median of 3 runs</small></div><div class="kpi"><b>Invariant</b><span class="big">Σ debits = Σ credits</span><br><small>enforced or rejected</small></div></div>
+<div class="simLog">Press “Run simulation” — the trial balance must return to zero after every operation.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/double-entry-ledger-core.git
+cd double-entry-ledger-core &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 60 tests</code></div>
+</section>
+<section class="project reveal" id="iam" data-idx="12">
+<div class="projHead"><div><span class="num">Project 12 · Banking &amp; IAM</span><h2>Explicit Deny Always Wins</h2><p class="projName">IAM Policy Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/iam-policy-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">AWS-IAM-style authorization from scratch: wildcard actions/resources, condition operators, permission boundaries, role chains, and a decision trace for every allow/deny.</p>
+<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">Deny-overrides evaluation</span><span class="chip">CIDR / date / numeric conditions</span><span class="chip">Escalation analyzer</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — evaluate access requests</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;Allow s3:GetObject on arn:\u2026:reports/*  +  Deny s3:* when IpAddress \u2209 10.0.0.0/8&quot;, &quot;&quot;], [&quot;req: GetObject reports/q4.csv from 10.0.4.9 \u2192 ALLOW (stmt 1)&quot;, &quot;ok&quot;], [&quot;req: GetObject reports/q4.csv from 203.0.113.7 \u2192 DENY (stmt 2, explicit)&quot;, &quot;bad&quot;], [&quot;req: s3:DeleteObject reports/q4.csv \u2192 DENY (no allow statement)&quot;, &quot;bad&quot;], [&quot;permission boundary \u2229 identity policy \u2192 effective = intersection&quot;, &quot;warn&quot;], [&quot;analyzer: role can iam:PassRole + ec2:RunInstances \u2192 ESCALATION PATH flagged&quot;, &quot;warn&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">58</span><br><small>all passing</small></div><div class="kpi"><b>Evaluation</b><span class="big">deny &gt; allow</span><br><small>explicit deny wins</small></div><div class="kpi"><b>Analyzer</b><span class="big">PassRole paths</span><br><small>privilege-escalation finder</small></div></div>
+<div class="simLog">Press “Run simulation” — each request gets a trace naming the deciding statement.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/iam-policy-engine.git
+cd iam-policy-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 58 tests</code></div>
+</section>
+<section class="project reveal" id="mfa" data-idx="13">
+<div class="projHead"><div><span class="num">Project 13 · Banking &amp; IAM</span><h2>Step Up Only When It Smells Wrong</h2><p class="projName">Identity Risk &amp; MFA Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/identity-risk-mfa-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Adaptive authentication: impossible travel, new device, IP reputation and failure velocity feed a risk score → allow, step-up MFA (TOTP from scratch, RFC 6238), or block.</p>
+<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">Attack detection 89.3% (synthetic)</span><span class="chip">False step-up 0.60%</span><span class="chip">TOTP RFC 4226/6238 vectors</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score login attempts</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;login NYC \u00b7 known device \u00b7 usual hour \u2192 risk 12  ALLOW&quot;, &quot;ok&quot;], [&quot;login NYC \u00b7 NEW device \u2192 risk 47  STEP-UP MFA (TOTP)&quot;, &quot;warn&quot;], [&quot;TOTP code verified \u00b7 replay of same code \u2192 REJECTED&quot;, &quot;ok&quot;], [&quot;login Berlin 35 min after NYC login \u2192 IMPOSSIBLE_TRAVEL risk 88  BLOCK&quot;, &quot;bad&quot;], [&quot;40 failed passwords / 2 min from one IP \u2192 velocity lockout&quot;, &quot;bad&quot;], [&quot;refresh token rotated \u00b7 old token reuse \u2192 session revoked&quot;, &quot;warn&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Attack detection</b><span class="big">89.3%</span><br><small>839/940 synthetic</small></div><div class="kpi"><b>False step-up</b><span class="big">0.60%</span><br><small>12/2,000 normal logins</small></div><div class="kpi"><b>Brute-force detection</b><span class="big">100%</span><br><small>240/240 synthetic</small></div></div>
+<div class="simLog">Press “Run simulation” — normal logins pass silently; attacks get challenged or blocked.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/identity-risk-mfa-engine.git
+cd identity-risk-mfa-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 54 tests</code></div>
+</section>
+<section class="catHead reveal" id="healthcare"><p class="eyebrow">Category · Medical</p><h2>Healthcare</h2><p>Six systems across the medical data stack: FHIR interoperability and data quality, clinical NLP de-identification, readmission risk, sepsis early warning, prior-authorization evidence pipelines, and claims anomaly detection. Synthetic patients only — no PHI.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/healthcare.md" target="_blank" rel="noopener">Detailed documentation — Healthcare ↗</a></section>
+<section class="project reveal" id="fhir" data-idx="14">
+<div class="projHead"><div><span class="num">Project 14 · Healthcare</span><h2>Clinical Data You Can Actually Trust</h2><p class="projName">FHIR Data Quality Pipeline</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/fhir-data-quality-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">FHIR R4 validation with profile checks, code-system validation, unit normalization, duplicate and orphan-reference detection, Safe-Harbor de-identification, and cohort export.</p>
+<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">200/200 injected defects caught</span><span class="chip">4.6k–26.7k resources/sec</span><span class="chip">De-identification</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — validate a FHIR bundle</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;ingest bundle: Patient \u00d71000, Observation, Encounter, Condition\u2026&quot;, &quot;&quot;], [&quot;Observation missing valueQuantity \u2192 DEFECT missing-field&quot;, &quot;bad&quot;], [&quot;LOINC code malformed \u2192 DEFECT bad-code&quot;, &quot;bad&quot;], [&quot;duplicate resource id \u2192 DEFECT duplicate&quot;, &quot;warn&quot;], [&quot;Encounter \u2192 Patient/9999 not in bundle \u2192 DEFECT orphan-reference&quot;, &quot;bad&quot;], [&quot;glucose 5.5 mmol/L \u2192 normalized 99 mg/dL \u2713&quot;, &quot;ok&quot;], [&quot;de-identify: 18 identifier types removed/generalized, dates shifted&quot;, &quot;ok&quot;], [&quot;quality report: completeness / validity / conformance per resource&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Defects caught</b><span class="big">200/200</span><br><small>100%, synthetic bundle</small></div><div class="kpi"><b>Throughput</b><span class="big">4.6k–26.7k/s</span><br><small>resources validated</small></div><div class="kpi"><b>Bundle</b><span class="big">7,936 resources</span><br><small>1,000 synthetic patients</small></div></div>
+<div class="simLog">Press “Run simulation” — defects are caught against the injection manifest.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/fhir-data-quality-pipeline.git
+cd fhir-data-quality-pipeline &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 58 tests</code></div>
+</section>
+<section class="project reveal" id="clinical-nlp" data-idx="15">
+<div class="projHead"><div><span class="num">Project 15 · Healthcare</span><h2>Strip the PHI, Keep the Medicine</h2><p class="projName">Clinical NLP De-identification</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/clinical-nlp-deidentification" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">De-identify clinical notes across HIPAA Safe Harbor types while extracting conditions, medications and labs — with negation and family-history detection so &#x27;denies chest pain&#x27; is not chest pain.</p>
+<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">20 PHI types evaluated</span><span class="chip">Negation accuracy 1.000 (synthetic)</span><span class="chip">Consistent surrogates</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — de-identify a discharge note</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;note: &#x27;John Miller, MRN 8841207, seen 03/14/2026\u2026&#x27;&quot;, &quot;&quot;], [&quot;PHI: NAME\u2192[PATIENT_1]  MRN\u2192[ID_1]  DATE\u2192shifted +17d&quot;, &quot;warn&quot;], [&quot;&#x27;denies chest pain&#x27; \u2192 condition chest-pain NEGATED&quot;, &quot;ok&quot;], [&quot;&#x27;mother had diabetes&#x27; \u2192 experiencer FAMILY, not patient&quot;, &quot;ok&quot;], [&quot;&#x27;metformin 500mg BID&#x27; \u2192 medication + dose extracted&quot;, &quot;ok&quot;], [&quot;&#x27;A1c 7.2%&#x27; \u2192 lab extracted with value + unit&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>PHI types</b><span class="big">20</span><br><small>per-type P/R reported</small></div><div class="kpi"><b>Negation accuracy</b><span class="big">1.000</span><br><small>synthetic gold set</small></div><div class="kpi"><b>Experiencer accuracy</b><span class="big">1.000</span><br><small>patient vs family</small></div></div>
+<div class="simLog">Press “Run simulation” — PHI becomes surrogates; clinical meaning survives.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/clinical-nlp-deidentification.git
+cd clinical-nlp-deidentification &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 58 tests</code></div>
+</section>
+<section class="project reveal" id="readmission" data-idx="16">
+<div class="projHead"><div><span class="num">Project 16 · Healthcare</span><h2>Who Comes Back in 30 Days?</h2><p class="projName">Readmission Risk Predictor</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/readmission-risk-predictor" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">30-day readmission risk with a from-scratch model, Charlson comorbidity index, calibration and fairness slices, and per-patient risk drivers for care-management outreach.</p>
+<div class="chips"><span class="chip gold">56 tests passed</span><span class="chip">Top-decile lift 2.5× (synthetic)</span><span class="chip">AUC ~0.76, calibrated</span><span class="chip">Fairness slices</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score a discharge cohort</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;cohort n=1,500 synthetic admissions \u00b7 prevalence 21.4%&quot;, &quot;&quot;], [&quot;patient: 3 prior admissions, Charlson 6, LOS 9d \u2192 risk 0.71&quot;, &quot;bad&quot;], [&quot;drivers: prior admissions +, comorbidity +, discharge to SNF +&quot;, &quot;warn&quot;], [&quot;patient: 0 prior, Charlson 1, LOS 2d \u2192 risk 0.09&quot;, &quot;ok&quot;], [&quot;top decile \u2192 care-management intervention list exported&quot;, &quot;ok&quot;], [&quot;calibration gap by sex +0.013 / +0.002 \u2014 reported, not hidden&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Top-decile rate</b><span class="big">52.7%</span><br><small>vs 21.4% base (synthetic)</small></div><div class="kpi"><b>Lift</b><span class="big">2.5×</span><br><small>where outreach focuses</small></div><div class="kpi"><b>AUC by sex</b><span class="big">0.755 / 0.756</span><br><small>F / M fairness slice</small></div></div>
+<div class="simLog">Press “Run simulation” — the top decile readmits at 52.7% vs a 21.4% base rate.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/readmission-risk-predictor.git
+cd readmission-risk-predictor &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 56 tests</code></div>
+</section>
+<section class="project reveal" id="sepsis" data-idx="17">
+<div class="projHead"><div><span class="num">Project 17 · Healthcare</span><h2>Hours Earlier, Without Alarm Fatigue</h2><p class="projName">Sepsis Early Warning Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/sepsis-early-warning-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Streaming vitals and labs scored with qSOFA/SIRS and trend detection, alert suppression and escalation — sensitivity before onset with a false-alert budget.</p>
+<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">89.1% sensitivity pre-onset (synthetic)</span><span class="chip">Median lead 1.5 h</span><span class="chip">Alert suppression</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — stream vitals for one patient</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;t+0h  HR 88  RR 16  Temp 37.1  qSOFA 0 \u2192 routine&quot;, &quot;ok&quot;], [&quot;t+6h  HR 104 RR 22  Temp 38.4  SIRS 3 \u2192 WATCH&quot;, &quot;warn&quot;], [&quot;t+9h  lactate 2.6 \u00b7 SBP 98 \u2192 WARNING alert (suppression window set)&quot;, &quot;warn&quot;], [&quot;repeat vitals 15 min later \u2192 suppressed, no duplicate alarm&quot;, &quot;ok&quot;], [&quot;t+10.5h synthetic onset \u2014 alert led by 1.5 h&quot;, &quot;bad&quot;], [&quot;well patient transient fever \u2192 watch only, never warned&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Sensitivity pre-onset</b><span class="big">89.1%</span><br><small>warning+ ≤12h ahead</small></div><div class="kpi"><b>Median lead time</b><span class="big">1.5 h</span><br><small>IQR 0.8–2.2 h</small></div><div class="kpi"><b>False-alert share</b><span class="big">15.4%</span><br><small>of warning+ alerts</small></div></div>
+<div class="simLog">Press “Run simulation” — watch the score climb before synthetic onset.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/sepsis-early-warning-engine.git
+cd sepsis-early-warning-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 54 tests</code></div>
+</section>
+<section class="project reveal" id="priorauth" data-idx="18">
+<div class="projHead"><div><span class="num">Project 18 · Healthcare</span><h2>Evidence Checklists, With Citations</h2><p class="projName">Prior Authorization Pipeline</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/prior-authorization-llm-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">BM25 retrieval over policy criteria plus structured extraction from auth requests, producing an approve-ready evidence checklist — missing items listed, never auto-denied.</p>
+<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">Extraction accuracy 1.000 (synthetic n=240)</span><span class="chip">BM25 from scratch</span><span class="chip">Human-in-loop</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — check an auth request against policy</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;request: MRI lumbar spine \u00b7 dx M54.5 \u00b7 PT 6 weeks documented&quot;, &quot;&quot;], [&quot;BM25 \u2192 policy \u00a74.2 imaging criteria retrieved&quot;, &quot;ok&quot;], [&quot;\u2713 conservative treatment \u22656 weeks \u2014 cited \u00a74.2(a)&quot;, &quot;ok&quot;], [&quot;\u2713 diagnosis code present \u2014 cited \u00a74.2(b)&quot;, &quot;ok&quot;], [&quot;\u2717 red-flag screening note MISSING \u2192 listed for human reviewer&quot;, &quot;warn&quot;], [&quot;output: approve-ready checklist, no auto-denial issued&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Extraction accuracy</b><span class="big">1.000</span><br><small>procedure/diagnosis, n=240</small></div><div class="kpi"><b>Retrieval top-doc</b><span class="big">1.000</span><br><small>BM25, synthetic policies</small></div><div class="kpi"><b>Missing-evidence F1</b><span class="big">1.000</span><br><small>vs gold labels</small></div></div>
+<div class="simLog">Press “Run simulation” — every checklist item cites the policy section it came from.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/prior-authorization-llm-pipeline.git
+cd prior-authorization-llm-pipeline &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 54 tests</code></div>
+</section>
+<section class="project reveal" id="claims" data-idx="19">
+<div class="projHead"><div><span class="num">Project 19 · Healthcare</span><h2>Find the Fraud in 8,946 Claims</h2><p class="projName">Claims Anomaly Detection</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/claims-anomaly-detection" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Payer-side fraud/waste/abuse detection: upcoding vs peers, duplicates, impossible days, unbundling and amount outliers — ranked cases with reason codes and dollar exposure.</p>
+<div class="chips"><span class="chip gold">43 tests passed</span><span class="chip">Overall F1 0.972 (synthetic)</span><span class="chip">880 planted anomalies</span><span class="chip">$118k exposure flagged</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — run detectors over synthetic claims</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;8,946 claims \u00b7 56 providers \u00b7 detectors never read ground-truth labels&quot;, &quot;&quot;], [&quot;provider level-5 E/M share 66% vs peers 15% (z=13.5) \u2192 UPCODING&quot;, &quot;bad&quot;], [&quot;exact resubmission \u00d7120 \u2192 DUPLICATE_CLAIM&quot;, &quot;bad&quot;], [&quot;timed units = 21.5 h in one provider-day \u2192 IMPOSSIBLE_DAY&quot;, &quot;warn&quot;], [&quot;component codes billed instead of panel \u2192 UNBUNDLING&quot;, &quot;warn&quot;], [&quot;cases ranked with reason codes + $ exposure for investigators&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Overall F1</b><span class="big">0.972</span><br><small>P 0.945 · R 1.000 synthetic</small></div><div class="kpi"><b>Claims scanned</b><span class="big">8,946</span><br><small>56 providers</small></div><div class="kpi"><b>Exposure flagged</b><span class="big">$118,034</span><br><small>estimated, synthetic</small></div></div>
+<div class="simLog">Press “Run simulation” — false positives are triaged evidence, not noise.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/claims-anomaly-detection.git
+cd claims-anomaly-detection &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 43 tests</code></div>
+</section>
+<section class="catHead reveal" id="hardware-chip"><p class="eyebrow">Category · Silicon</p><h2>Hardware &amp; Chip</h2><p>GPU performance modeling, datacenter GPU fleet telemetry, a RISC-V CPU emulator with pipeline timing, EDA floorplan placement, and a constrained-random verification testbench. Simulations, labelled as such.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/hardware-chip.md" target="_blank" rel="noopener">Detailed documentation — Hardware &amp; Chip ↗</a></section>
+<section class="project reveal" id="gpu-kernel" data-idx="20">
+<div class="projHead"><div><span class="num">Project 20 · Hardware &amp; Chip</span><h2>CUDA Performance, No GPU Required</h2><p class="projName">GPU Kernel Performance Simulator</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/gpu-kernel-performance-simulator" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Occupancy, memory coalescing, shared-memory tiling traffic and a roofline model — predict whether a kernel is memory- or compute-bound before you rent the GPU.</p>
+<div class="chips"><span class="chip gold">59 tests passed</span><span class="chip">Roofline 393/400 correct (synthetic)</span><span class="chip">Tiling 63.5× less traffic</span><span class="chip">0.00% traffic error vs schedule sim</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — profile a matmul kernel</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;kernel: matmul 4096\u00b3 naive \u2192 550 GB global traffic, memory-bound&quot;, &quot;bad&quot;], [&quot;tile T=32 shared memory \u2192 17.25 GB (31.9\u00d7 less)&quot;, &quot;warn&quot;], [&quot;tile T=64 \u2192 8.66 GB, 15.88 FLOP/byte \u2014 crosses ridge point&quot;, &quot;ok&quot;], [&quot;warp load stride-1 \u2192 4 transactions, 100% coalescing efficiency&quot;, &quot;ok&quot;], [&quot;stride-32 \u2192 32 transactions, 12.5% efficiency&quot;, &quot;bad&quot;], [&quot;256 threads \u00b7 40 regs \u00b7 16 KiB shared \u2192 75% occupancy, register-limited&quot;, &quot;warn&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Tiled T=64 traffic</b><span class="big">8.66 GB</span><br><small>63.5× less, 4096³ matmul</small></div><div class="kpi"><b>Roofline accuracy</b><span class="big">98.2%</span><br><small>393/400 synthetic kernels</small></div><div class="kpi"><b>Occupancy example</b><span class="big">75%</span><br><small>6 blocks/SM, register-limited</small></div></div>
+<div class="simLog">Press “Run simulation” — tiling collapses global-memory traffic.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/gpu-kernel-performance-simulator.git
+cd gpu-kernel-performance-simulator &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 59 tests</code></div>
+</section>
+<section class="project reveal" id="gpu-fleet" data-idx="21">
+<div class="projHead"><div><span class="num">Project 21 · Hardware &amp; Chip</span><h2>Drain the GPU Before It Fails</h2><p class="projName">GPU Fleet Telemetry Monitor</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/gpu-fleet-telemetry-monitor" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">DCGM-style fleet health: thermal-throttle prediction, ECC error escalation, clock-drop and NVLink anomaly detection, straggler identification — with drain recommendations.</p>
+<div class="chips"><span class="chip gold">57 tests passed</span><span class="chip">15/15 faults caught pre-severe (simulated)</span><span class="chip">Mean lead 22.8 min</span><span class="chip">0 false episodes</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — monitor a 64-GPU fleet</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;64 GPUs \u00d7 360 min telemetry streaming\u2026&quot;, &quot;&quot;], [&quot;gpu-17 temp slope + power headroom \u2192 THROTTLE PREDICTED&quot;, &quot;warn&quot;], [&quot;gpu-42 ECC corrected errors accelerating \u2192 escalation watch&quot;, &quot;warn&quot;], [&quot;gpu-09 SM clock \u221222%, utilization straggler vs peers \u2192 flagged&quot;, &quot;bad&quot;], [&quot;gpu-31 NVLink errors at link-failure rate \u2192 DRAIN recommended&quot;, &quot;bad&quot;], [&quot;15/15 faults alerted before severe event \u00b7 0 false episodes&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Faults pre-detected</b><span class="big">15/15</span><br><small>100%, simulated fleet</small></div><div class="kpi"><b>Mean lead time</b><span class="big">22.8 min</span><br><small>median 21.3 min</small></div><div class="kpi"><b>Alert precision</b><span class="big">100%</span><br><small>75 deduplicated episodes</small></div></div>
+<div class="simLog">Press “Run simulation” — faults are flagged ~23 minutes before the severe event.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/gpu-fleet-telemetry-monitor.git
+cd gpu-fleet-telemetry-monitor &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 57 tests</code></div>
+</section>
+<section class="project reveal" id="riscv" data-idx="22">
+<div class="projHead"><div><span class="num">Project 22 · Hardware &amp; Chip</span><h2>An ISA, Executed Honestly</h2><p class="projName">RISC-V CPU Emulator</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/riscv-cpu-emulator" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">RV32I fetch/decode/execute with assembler, disassembler, traps, and a 5-stage pipeline timing model — hazards, forwarding, stall counting and CPI per program.</p>
+<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">RV32I + assembler</span><span class="chip">Forwarding worth 26–40% cycles</span><span class="chip">Exact cycle accounting</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — run fibonacci on the emulator</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;assemble fib.s \u2192 RV32I machine code&quot;, &quot;&quot;], [&quot;execute: addi / add / bne loop \u00b7 registers tracked&quot;, &quot;ok&quot;], [&quot;pipeline: RAW hazard \u2192 forwarding path taken, 0 stall&quot;, &quot;ok&quot;], [&quot;load-use hazard \u2192 1 stall inserted (exact accounting)&quot;, &quot;warn&quot;], [&quot;fibonacci memory: [3, 7, 8, 14, 19, 26, 30, 42, 58, 65, 73, 91]&quot;, &quot;ok&quot;], [&quot;CPI reported with and without forwarding&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">54</span><br><small>all passing</small></div><div class="kpi"><b>Forwarding gain</b><span class="big">26–40%</span><br><small>of cycles on kernels</small></div><div class="kpi"><b>Fibonacci output</b><span class="big">[3,7,8,14,19…]</span><br><small>test-pinned</small></div></div>
+<div class="simLog">Press “Run simulation” — forwarding vs stalls, counted cycle by cycle.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/riscv-cpu-emulator.git
+cd riscv-cpu-emulator &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 54 tests</code></div>
+</section>
+<section class="project reveal" id="chip-placer" data-idx="23">
+<div class="projHead"><div><span class="num">Project 23 · Hardware &amp; Chip</span><h2>Anneal the Floorplan</h2><p class="projName">Chip Floorplan Placer</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/chip-floorplan-placer" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">EDA placement optimization: simulated annealing over block positions with HPWL wirelength, overlap penalties, fixed-outline constraints and congestion estimation.</p>
+<div class="chips"><span class="chip gold">44 tests passed</span><span class="chip">HPWL −65.2% vs random (120 blocks, synthetic)</span><span class="chip">Zero overlap, legal placement</span><span class="chip">~17k iterations/sec pure Python</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — place a synthetic netlist</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;netlist 120 blocks \u00b7 360 nets \u00b7 random HPWL 29,710 (overlapping)&quot;, &quot;bad&quot;], [&quot;greedy placement HPWL 10,919 \u00b7 overlap 222&quot;, &quot;warn&quot;], [&quot;anneal: displace/swap/rotate \u00b7 incremental delta scoring&quot;, &quot;warn&quot;], [&quot;temperature cools \u00b7 acceptance 31\u201333%&quot;, &quot;warn&quot;], [&quot;legalize + refine \u2192 HPWL 10,338.9 \u00b7 overlap 0.00 \u2713&quot;, &quot;ok&quot;], [&quot;congestion grid: RUDY-style demand + hotspot cells exported&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>SA HPWL (120 blocks)</b><span class="big">10,338.9</span><br><small>−65.2% vs random, synthetic</small></div><div class="kpi"><b>Overlap</b><span class="big">0.00</span><br><small>fully legal placement</small></div><div class="kpi"><b>Speed</b><span class="big">~17k iter/s</span><br><small>incremental evaluation</small></div></div>
+<div class="simLog">Press “Run simulation” — wirelength falls as temperature cools.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/chip-floorplan-placer.git
+cd chip-floorplan-placer &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 44 tests</code></div>
+</section>
+<section class="project reveal" id="hw-verify" data-idx="24">
+<div class="projHead"><div><span class="num">Project 24 · Hardware &amp; Chip</span><h2>Prove the Testbench Can Fail</h2><p class="projName">Hardware Verification Testbench</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/hardware-verification-testbench" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">UVM-inspired constrained-random verification in Python: DUTs with reference models, functional coverage bins and crosses, scoreboards, and seeded bug injection.</p>
+<div class="chips"><span class="chip gold">59 tests passed</span><span class="chip">100% coverage closure (3 DUTs)</span><span class="chip">Bug-injection catalog</span><span class="chip">Scoreboard vs reference</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — close coverage on a FIFO</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;DUT FIFO depth-8 \u00b7 constrained-random stimulus running&quot;, &quot;&quot;], [&quot;coverage 61% \u2192 bins filling, crosses tracked&quot;, &quot;warn&quot;], [&quot;scoreboard: DUT vs reference model, 0 mismatches&quot;, &quot;ok&quot;], [&quot;coverage 29/29 = 100% CLOSURE at 250 transactions&quot;, &quot;ok&quot;], [&quot;inject seeded bug \u2192 scoreboard FAILS as designed&quot;, &quot;bad&quot;], [&quot;bug catalog proves the bench catches real defects&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>FIFO coverage</b><span class="big">29/29 bins</span><br><small>100%, 250 txns seed 42</small></div><div class="kpi"><b>ALU coverage</b><span class="big">76/76 bins</span><br><small>100% closure</small></div><div class="kpi"><b>Cache coverage</b><span class="big">54/54 bins</span><br><small>100% closure</small></div></div>
+<div class="simLog">Press “Run simulation” — random stimulus until every bin is hit.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/hardware-verification-testbench.git
+cd hardware-verification-testbench &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 59 tests</code></div>
+</section>
+<!-- NEW-CATEGORIES-END -->
 </main>
 
 <footer><div class="wrap">
 <h2>Built by Shashank Narayandas</h2>
-<p>Data &amp; ML Engineer · New York. All nine projects are original Python, public on GitHub, and run offline with no paid keys.</p>
+<p>Data &amp; ML Engineer · New York. All 24 projects are original Python, public on GitHub, and run offline with no paid keys.</p>
 <p><a href="https://github.com/shashank-builds-ai/hnsw-vector-database" target="_blank" rel="noopener">HNSW Vector DB</a> · <a href="https://github.com/shashank-builds-ai/mcp-server-toolkit" target="_blank" rel="noopener">MCP Toolkit</a> · <a href="https://github.com/shashank-builds-ai/lora-finetuning-from-scratch" target="_blank" rel="noopener">LoRA from Scratch</a> · <a href="https://github.com/shashank-builds-ai/agent-orchestration-system" target="_blank" rel="noopener">Agent Orchestration</a> · <a href="https://github.com/shashank-builds-ai/llm-gateway-fallback-routing" target="_blank" rel="noopener">LLM Gateway</a> · <a href="https://github.com/shashank-builds-ai/rag-hybrid-search-pipeline" target="_blank" rel="noopener">RAG Pipeline</a> · <a href="https://github.com/shashank-builds-ai/llm-eval-harness" target="_blank" rel="noopener">Eval Harness</a> · <a href="https://github.com/shashank-builds-ai/ml-drift-detection-monitor" target="_blank" rel="noopener">Drift Monitor</a> · <a href="https://github.com/shashank-builds-ai/semantic-cache-llm" target="_blank" rel="noopener">Semantic Cache</a></p>
 <p><a href="https://github.com/shashank-builds-ai" target="_blank" rel="noopener">github.com/shashank-builds-ai</a> · <a href="mailto:shashank.n.aiml@gmail.com">shashank.n.aiml@gmail.com</a> · <a href="https://www.linkedin.com/in/shashank-ai-ml" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></footer>
@@ -1668,6 +1892,21 @@ cacheRender();
   }else{scrollSpread=.55;apply()}
  }
 })();
+</script>
+<!-- NEW-CATEGORIES-JS -->
+<script>
+document.querySelectorAll(".simRun").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var log=btn.closest(".demo").querySelector(".simLog");
+  var steps=JSON.parse(btn.getAttribute("data-steps"));log.innerHTML="";
+  steps.forEach(function(st,i){setTimeout(function(){
+    var d=document.createElement("div");d.className=st[1]||"";d.textContent=st[0];log.appendChild(d);
+  },i*420);});
+ });
+});
+document.querySelectorAll(".simReset").forEach(function(btn){
+ btn.addEventListener("click",function(){btn.closest(".demo").querySelector(".simLog").textContent="Reset. Press Run simulation to replay.";});
+});
 </script>
 </body>
 </html>
