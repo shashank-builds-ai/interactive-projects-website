@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>24 Systems. Built From Scratch. Running Live. — Shashank Narayandas</title>
+<title>30 Systems. Built From Scratch. Running Live. — Shashank Narayandas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,650&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -492,8 +492,8 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 <svg class="nodes" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(245,245,240,.5)" stroke-width="1" opacity=".55"><path d="M80 420 L320 240 L560 340 L820 150 L1100 260" fill="none"/><path d="M320 240 L520 90 L820 150" fill="none"/><path d="M560 340 L760 430 L1100 260" fill="none"/></g><g fill="#d40000"><circle cx="80" cy="420" r="5"/><circle cx="320" cy="240" r="7"/><circle cx="560" cy="340" r="5"/><circle cx="820" cy="150" r="8"/><circle cx="1100" cy="260" r="5"/><circle cx="520" cy="90" r="4"/><circle cx="760" cy="430" r="4"/></g></svg>
 <div class="wrap"><div class="heroGrid"><div class="heroMain">
 <p class="eyebrow">Shashank Narayandas · Data &amp; ML Engineer</p>
-<h1>24 systems.<br/>Built <em>from scratch.</em><br/>Running <em>live.</em></h1>
-<p class="lede">I built these 24 projects from scratch in Python — nine AI systems (HNSW vector database, MCP server, LoRA fine-tuning, agent orchestration, LLM gateway, hybrid-search RAG, eval harness, drift detection, semantic cache), plus banking &amp; IAM, healthcare, and hardware/chip systems. Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
+<h1>30 systems.<br/>Built <em>from scratch.</em><br/>Running <em>live.</em></h1>
+<p class="lede">I built these 30 projects from scratch in Python — nine AI systems (HNSW vector database, MCP server, LoRA fine-tuning, agent orchestration, LLM gateway, hybrid-search RAG, eval harness, drift detection, semantic cache), plus banking &amp; IAM, healthcare, hardware/chip, and six FDE business systems (support triage, revenue leakage, supply chain, churn, field dispatch, data migration). Each one below has a hands-on demo so you can see the mechanics, not just read about them.</p>
 
 <div class="flapBoard" aria-label="Keywords: agents, RAG, vector database, MCP, LoRA, evals, gateway, drift, cache">
 <span class="flapLabel">Now building</span>
@@ -513,10 +513,11 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 <a href="#banking-iam">Banking &amp; IAM</a>
 <a href="#healthcare">Healthcare</a>
 <a href="#hardware-chip">Hardware &amp; Chip</a>
+<a href="#fde-business">FDE Business Systems</a>
 </nav>
 <div class="heroStats">
-<div class="stat"><b>1,301</b><span>tests passing across the 24 repos</span></div>
-<div class="stat"><b>24</b><span>original Python systems, public on GitHub</span></div>
+<div class="stat"><b>1,727</b><span>tests passing across the 30 repos</span></div>
+<div class="stat"><b>30</b><span>original Python systems, public on GitHub</span></div>
 <div class="stat"><b>0</b><span>paid API keys needed to run them</span></div>
 </div>
 <p class="note">Honesty note: the demos on this page are interactive simulations of the Python systems, running in your browser with sample data — not the live backends. The real code, tests, and Dockerfiles are in the linked GitHub repos.</p>
@@ -1093,12 +1094,103 @@ python -m pytest -q   # 44 tests</code></div>
 cd hardware-verification-testbench &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
 python -m pytest -q   # 59 tests</code></div>
 </section>
+<section class="catHead reveal" id="fde-business"><p class="eyebrow">Category · Forward Deployed</p><h2>FDE Business Systems</h2><p>Six systems built the way a Forward Deployed Engineer ships with a customer: support-ticket triage with SLA risk and approval gates, revenue-leakage reconciliation, supply-chain delay and stockout pricing, churn save-play selection under capacity and budget, field-service dispatch optimization, and enterprise data-migration validation with a cutover gate. Synthetic business data only — every metric labelled.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/fde-business-systems.md" target="_blank" rel="noopener">Detailed documentation — FDE Business Systems ↗</a></section>
+<section class="project reveal" id="support-triage" data-idx="25">
+<div class="projHead"><div><span class="num">Project 25 · FDE Business Systems</span><h2>Route the Fire Before It Breaches</h2><p class="projName">Support Ticket Triage Copilot</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/support-ticket-triage-copilot" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Enterprise support triage: category + S1–S4 severity classification, SLA breach-risk scoring, near-duplicate detection, skill/capacity routing, and next-best-action planning behind a human-approval gate for money, credentials, and security actions.</p>
+<div class="chips"><span class="chip gold">68 tests passed</span><span class="chip">Category accuracy 0.943 (synthetic)</span><span class="chip">Severity accuracy 0.908</span><span class="chip">SLA-risk AUC 0.775</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — triage an enterprise ticket queue</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;ticket: &#x27;SSO login failing for all admins&#x27; → category identity, severity S1&quot;, &quot;bad&quot;], [&quot;SLA breach risk 0.87 — elapsed window + enterprise tier + 2 reopens&quot;, &quot;warn&quot;], [&quot;duplicate check: 3 near-identical tickets merged into one incident&quot;, &quot;warn&quot;], [&quot;routing: identity queue, senior owner, least-loaded (capacity checked)&quot;, &quot;ok&quot;], [&quot;next-best-action: status update + workaround — human approval required (S1)&quot;, &quot;warn&quot;], [&quot;audit trail written · resubmission idempotent, no double-routing&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Category accuracy</b><span class="big">0.943</span><br><small>400 synthetic tickets</small></div><div class="kpi"><b>SLA-risk AUC</b><span class="big">0.775</span><br><small>precision@25 0.72</small></div><div class="kpi"><b>Duplicate F1</b><span class="big">~0.89</span><br><small>precision 0.881 / recall 0.894</small></div></div>
+<div class="simLog">Press “Run simulation” — severity, SLA risk, duplicates, routing, approval gate.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/support-ticket-triage-copilot.git
+cd support-ticket-triage-copilot &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 68 tests
+support-triage demo</code></div>
+</section>
+<section class="project reveal" id="revenue-leakage" data-idx="26">
+<div class="projHead"><div><span class="num">Project 26 · FDE Business Systems</span><h2>Find the Money You Already Earned</h2><p class="projName">Revenue Leakage Detection Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/revenue-leakage-detection-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">SaaS billing reconciliation: expected charge from contract + usage (tiers, seats, proration, discount caps) vs actual invoices, with leakage split into unbilled usage, underpricing, stale price, missing/duplicate invoice, and discount overrun — each with evidence lines.</p>
+<div class="chips"><span class="chip gold">49 tests passed</span><span class="chip">Recall 1.000 (synthetic)</span><span class="chip">Dollar capture 99.98%</span><span class="chip">Decimal money, no float drift</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — audit contracts vs usage vs invoices</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;account Acme: contract 200 seats, usage 1.2M events, invoice $18,400&quot;, &quot;&quot;], [&quot;expected charge recomputed: base + tiers + overage − capped discount&quot;, &quot;warn&quot;], [&quot;unbilled usage found: 180k events above allowance never invoiced&quot;, &quot;bad&quot;], [&quot;stale price: legacy rate card still applied after renewal&quot;, &quot;bad&quot;], [&quot;duplicate invoice flagged as credit owed — not double-counted&quot;, &quot;warn&quot;], [&quot;recovery queue ranked by amount × confidence × age&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Recall</b><span class="big">1.000</span><br><small>300 synthetic accounts</small></div><div class="kpi"><b>Dollar capture</b><span class="big">99.98%</span><br><small>$71,243 of $71,256 injected</small></div><div class="kpi"><b>Precision</b><span class="big">0.886</span><br><small>metering noise = FP source</small></div></div>
+<div class="simLog">Press “Run simulation” — every leakage dollar carries its evidence.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/revenue-leakage-detection-engine.git
+cd revenue-leakage-detection-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 49 tests
+revenue-leakage demo</code></div>
+</section>
+<section class="project reveal" id="supply-chain" data-idx="27">
+<div class="projHead"><div><span class="num">Project 27 · FDE Business Systems</span><h2>Expedite Only What Pays</h2><p class="projName">Supply Chain Delay Risk Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/supply-chain-delay-risk-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Shipment delay probability + inventory stockout risk priced in dollars: expedite only when avoided expected loss beats expedite cost, under a budget — with supplier scorecards and what-if scenarios (storm, demand surge, supplier slip).</p>
+<div class="chips"><span class="chip gold">88 tests passed</span><span class="chip">Delay AUC 0.727 (synthetic)</span><span class="chip">Net +$7.6M vs expedite-all −$33.6M</span><span class="chip">Budget left unspent on purpose</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — price delay + stockout risk, then decide</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;shipment lane SHA→LAX: supplier, carrier, weather, port congestion scored&quot;, &quot;&quot;], [&quot;delay probability 0.68 — drivers ranked in log-odds&quot;, &quot;warn&quot;], [&quot;inventory: 9 days of cover, stockout risk priced via normal loss function&quot;, &quot;bad&quot;], [&quot;expedite cost $4,200 vs avoided expected loss $11,800 → EXPEDITE&quot;, &quot;ok&quot;], [&quot;low-value shipment: expedite cost &gt; avoided loss → accept risk&quot;, &quot;warn&quot;], [&quot;plan respects budget; unspent budget is a feature, not a miss&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Delay AUC</b><span class="big">0.727</span><br><small>5,000 synthetic shipments</small></div><div class="kpi"><b>Precision@decile</b><span class="big">0.680</span><br><small>vs 0.342 base rate</small></div><div class="kpi"><b>Realised net</b><span class="big">+$7.6M</span><br><small>vs expedite-all −$33.6M (synthetic)</small></div></div>
+<div class="simLog">Press “Run simulation” — risk priced first, expedite second.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/supply-chain-delay-risk-engine.git
+cd supply-chain-delay-risk-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 88 tests
+supply-chain-risk demo</code></div>
+</section>
+<section class="project reveal" id="churn-save" data-idx="28">
+<div class="projHead"><div><span class="num">Project 28 · FDE Business Systems</span><h2>Save the Accounts Worth Saving</h2><p class="projName">Customer Churn Save Playbook Engine</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/customer-churn-save-playbook-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">B2B SaaS churn risk with explainable health drivers, then save-play selection under CSM capacity + discount budget to maximise expected retained ARR — with guardrails: no discount without a value plan, 15% cap, none while seriously delinquent.</p>
+<div class="chips"><span class="chip gold">79 tests passed</span><span class="chip">Churn AUC 0.830 (synthetic)</span><span class="chip">Precision@decile 0.823</span><span class="chip">Expected retained ARR $9.7M (synthetic plan)</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score churn risk and allocate save plays</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;account health 34/100 — usage down, sponsor left, tickets rising&quot;, &quot;bad&quot;], [&quot;churn probability 0.71 with ranked drivers, not a black box&quot;, &quot;warn&quot;], [&quot;plays priced: integration fix vs exec review vs guardrailed discount&quot;, &quot;&quot;], [&quot;discount blocked: no value plan on file → training + success plan instead&quot;, &quot;warn&quot;], [&quot;selection under 3,600 CSM hours + discount budget, one play per account&quot;, &quot;ok&quot;], [&quot;expected retained ARR beats highest-ARR-first and random baselines&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Churn AUC</b><span class="big">0.830</span><br><small>3,000 synthetic accounts</small></div><div class="kpi"><b>Precision@decile</b><span class="big">0.823</span><br><small>vs 0.263 base rate</small></div><div class="kpi"><b>Calibration</b><span class="big">tight</span><br><small>predicted ≈ observed by quintile</small></div></div>
+<div class="simLog">Press “Run simulation” — drivers first, discount last.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/customer-churn-save-playbook-engine.git
+cd customer-churn-save-playbook-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 79 tests
+churn-save demo</code></div>
+</section>
+<section class="project reveal" id="field-dispatch" data-idx="29">
+<div class="projHead"><div><span class="num">Project 29 · FDE Business Systems</span><h2>The Right Tech, With the Right Part</h2><p class="projName">Field Service Dispatch Optimizer</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/field-service-dispatch-optimizer" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Technician dispatch under skills, certifications, van parts, shifts, and SLA windows: cheapest-insertion construction plus relocate/swap/2-opt local search, unassigned-job diagnosis, and what-if analysis for adding a technician.</p>
+<div class="chips"><span class="chip gold">60 tests passed</span><span class="chip">SLA hit 74.6% vs 57.6% baseline (synthetic)</span><span class="chip">Late minutes 154 vs 952/day</span><span class="chip">Objective −63.8%</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — optimize one day of field service</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;36 jobs, 6 technicians — skills, certs, parts, SLA windows loaded&quot;, &quot;&quot;], [&quot;feasibility: skill + certification + parts + time window or no assignment&quot;, &quot;warn&quot;], [&quot;greedy cheapest-insertion builds routes, local search improves them&quot;, &quot;&quot;], [&quot;relocate / swap / 2-opt moves cut priority-weighted lateness&quot;, &quot;ok&quot;], [&quot;unassigned jobs get a named reason — never silently dropped&quot;, &quot;warn&quot;], [&quot;SLA hit rate +16.9 pts vs nearest-tech baseline (synthetic days)&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>SLA hit rate</b><span class="big">74.6%</span><br><small>vs 57.6% baseline, synthetic</small></div><div class="kpi"><b>Late minutes</b><span class="big">154/day</span><br><small>vs 952 baseline</small></div><div class="kpi"><b>Overtime</b><span class="big">52 min</span><br><small>vs 183 baseline</small></div></div>
+<div class="simLog">Press “Run simulation” — feasibility first, then optimization.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/field-service-dispatch-optimizer.git
+cd field-service-dispatch-optimizer &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 60 tests
+field-dispatch demo</code></div>
+</section>
+<section class="project reveal" id="migration-validator" data-idx="30">
+<div class="projHead"><div><span class="num">Project 30 · FDE Business Systems</span><h2>Cut Over Without the 2 A.M. Call</h2><p class="projName">Enterprise Data Migration Validator</p></div>
+<a class="repoBtn" href="https://github.com/shashank-builds-ai/enterprise-data-migration-validator" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<p class="sub">Customer onboarding / data-migration validation for FDE deployments: schema mapping with type coercion, referential-integrity and duplicate-entity detection, a cutover readiness gate (blocking vs warning), and ordered repair + rollback plans.</p>
+<div class="chips"><span class="chip gold">82 tests passed</span><span class="chip">Defect F1 0.987 (synthetic)</span><span class="chip">Readiness-gate accuracy 1.000</span><span class="chip">CI gate: --fail-if-not-ready</span></div>
+<div class="demo"><div class="demoBar"><span class="t">▶ Live demo — validate a messy customer extract</span><span class="sim">Browser simulation · synthetic sample data</span></div>
+<div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;source extract: 200 rows, currency strings, Y/N bools, mixed date formats&quot;, &quot;&quot;], [&quot;coercion: &#x27;$1,200.00&#x27; → Decimal, emails/phones normalised&quot;, &quot;ok&quot;], [&quot;blocking: duplicate primary keys + broken foreign keys found&quot;, &quot;bad&quot;], [&quot;entity resolution: &#x27;Acme Inc&#x27; vs &#x27;ACME Incorporated&#x27; clustered&quot;, &quot;warn&quot;], [&quot;readiness score below gate → DO NOT CUT OVER, repair plan ordered&quot;, &quot;bad&quot;], [&quot;rollback plan generated before anyone touches production&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
+<div class="kpis"><div class="kpi"><b>Defect precision</b><span class="big">1.000</span><br><small>343 injected defects, synthetic</small></div><div class="kpi"><b>Defect recall</b><span class="big">0.974</span><br><small>duplicate-entity recall 0.786</small></div><div class="kpi"><b>Readiness gate</b><span class="big">1.000</span><br><small>20 labelled scenarios</small></div></div>
+<div class="simLog">Press “Run simulation” — blocking issues stop the cutover, warnings don't.</div>
+</div>
+<div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/enterprise-data-migration-validator.git
+cd enterprise-data-migration-validator &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
+python -m pytest -q   # 82 tests
+migration-validator demo</code></div>
+</section>
 <!-- NEW-CATEGORIES-END -->
 </main>
 
 <footer><div class="wrap">
 <h2>Built by Shashank Narayandas</h2>
-<p>Data &amp; ML Engineer · New York. All 24 projects are original Python, public on GitHub, and run offline with no paid keys.</p>
+<p>Data &amp; ML Engineer · New York. All 30 projects are original Python, public on GitHub, and run offline with no paid keys.</p>
 <p><a href="https://github.com/shashank-builds-ai/hnsw-vector-database" target="_blank" rel="noopener">HNSW Vector DB</a> · <a href="https://github.com/shashank-builds-ai/mcp-server-toolkit" target="_blank" rel="noopener">MCP Toolkit</a> · <a href="https://github.com/shashank-builds-ai/lora-finetuning-from-scratch" target="_blank" rel="noopener">LoRA from Scratch</a> · <a href="https://github.com/shashank-builds-ai/agent-orchestration-system" target="_blank" rel="noopener">Agent Orchestration</a> · <a href="https://github.com/shashank-builds-ai/llm-gateway-fallback-routing" target="_blank" rel="noopener">LLM Gateway</a> · <a href="https://github.com/shashank-builds-ai/rag-hybrid-search-pipeline" target="_blank" rel="noopener">RAG Pipeline</a> · <a href="https://github.com/shashank-builds-ai/llm-eval-harness" target="_blank" rel="noopener">Eval Harness</a> · <a href="https://github.com/shashank-builds-ai/ml-drift-detection-monitor" target="_blank" rel="noopener">Drift Monitor</a> · <a href="https://github.com/shashank-builds-ai/semantic-cache-llm" target="_blank" rel="noopener">Semantic Cache</a></p>
 <p><a href="https://github.com/shashank-builds-ai" target="_blank" rel="noopener">github.com/shashank-builds-ai</a> · <a href="mailto:shashank.n.aiml@gmail.com">shashank.n.aiml@gmail.com</a> · <a href="https://www.linkedin.com/in/shashank-ai-ml" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></footer>
