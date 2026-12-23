@@ -516,7 +516,7 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 <a href="#fde-business">FDE Business Systems</a>
 </nav>
 <div class="heroStats">
-<div class="stat"><b>1,727</b><span>tests passing across the 30 repos</span></div>
+<div class="stat"><b>2,022</b><span>tests passing across the 30 repos</span></div>
 <div class="stat"><b>30</b><span>original Python systems, public on GitHub</span></div>
 <div class="stat"><b>0</b><span>paid API keys needed to run them</span></div>
 </div>
@@ -553,7 +553,7 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 <div class="projHead"><div><span class="num">Project 01</span><span class="flagship">Flagship</span><h2>Search at Graph Speed</h2><p class="projName">HNSW Vector Database</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/hnsw-vector-database" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">The approximate nearest-neighbor index inside every vector database — built from scratch: layered navigable small-world graphs, greedy beam search, metadata filtering, persistence, and a FastAPI service. Try it: insert points, move the query, and raise <span class="mono">efSearch</span> to trade speed for recall.</p>
-<div class="chips"><span class="chip gold">50 tests passed</span><span class="chip">recall@10 0.955 at 10k vectors — measured on synthetic data</span><span class="chip">53.9× faster than exact search — same synthetic benchmark</span><span class="chip">NumPy + FastAPI</span></div>
+<div class="chips"><span class="chip gold">69 tests passed</span><span class="chip">recall@10 0.955 at 10k vectors — measured on synthetic data</span><span class="chip">53.9× faster than exact search — same synthetic benchmark</span><span class="chip">NumPy + FastAPI</span></div>
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — graph search vs exact search</span><span class="sim">Browser simulation · 2-D sample points so you can see the graph</span></div>
 <div class="controls">
@@ -579,7 +579,7 @@ section.project::after{content:attr(data-idx);position:absolute;top:38px;right:0
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/hnsw-vector-database.git
 cd hnsw-vector-database &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 50 passed
+pytest                                  # 69 passed
 python -m hnsw_db.benchmark             # recall / latency vs exact search</code></div>
 </section>
 
@@ -587,7 +587,7 @@ python -m hnsw_db.benchmark             # recall / latency vs exact search</code
 <div class="projHead"><div><span class="num">Project 02</span><span class="flagship">Flagship</span><h2>The Protocol Layer for Agents</h2><p class="projName">MCP Server Toolkit</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/mcp-server-toolkit" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">A Model Context Protocol server <b>and</b> client from scratch — JSON-RPC 2.0 framing, capability negotiation, tools, resources, and prompts over in-process, stdio, and HTTP transports. Try it: run the handshake, list the tools, then call one and read the raw protocol messages.</p>
-<div class="chips"><span class="chip gold">46 tests passed</span><span class="chip">JSON-RPC 2.0 from scratch</span><span class="chip">stdio + HTTP + in-process</span><span class="chip">Tools · resources · prompts</span></div>
+<div class="chips"><span class="chip gold">67 tests passed</span><span class="chip">JSON-RPC 2.0 from scratch</span><span class="chip">stdio + HTTP + in-process</span><span class="chip">Tools · resources · prompts</span></div>
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — speak MCP to the server</span><span class="sim">Browser simulation · real JSON-RPC message shapes</span></div>
 <div class="steps" id="mcpSteps">
@@ -611,7 +611,7 @@ python -m hnsw_db.benchmark             # recall / latency vs exact search</code
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/mcp-server-toolkit.git
 cd mcp-server-toolkit &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 46 passed
+pytest                                  # 67 passed
 python -m mcp_toolkit.demo              # handshake → tools → resources</code></div>
 </section>
 
@@ -619,7 +619,7 @@ python -m mcp_toolkit.demo              # handshake → tools → resources</cod
 <div class="projHead"><div><span class="num">Project 03</span><span class="flagship">Flagship</span><h2>Fine-Tuning, Down to the Gradient</h2><p class="projName">LoRA Fine-Tuning from Scratch</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/lora-finetuning-from-scratch" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">No PyTorch, no autograd library: a hand-written autodiff engine, a tiny transformer in NumPy, and LoRA adapters trained on a style corpus while the base model stays frozen. Try it: pick a rank, train, and watch the loss fall while only a sliver of parameters update.</p>
-<div class="chips"><span class="chip gold">36 tests passed</span><span class="chip">Hand-written autodiff</span><span class="chip">1,792 / 20,581 trainable params (8.71%) at rank 4</span><span class="chip">Loss 2.4724 → 1.7711 — measured run</span></div>
+<div class="chips"><span class="chip gold">57 tests passed</span><span class="chip">Hand-written autodiff</span><span class="chip">1,792 / 20,581 trainable params (8.71%) at rank 4</span><span class="chip">Loss 2.4724 → 1.7711 — measured run</span></div>
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — train the adapter</span><span class="sim">Browser simulation · measured endpoints from the real run</span></div>
 <div class="controls">
@@ -652,7 +652,7 @@ python -m mcp_toolkit.demo              # handshake → tools → resources</cod
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/lora-finetuning-from-scratch.git
 cd lora-finetuning-from-scratch &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 36 passed
+pytest                                  # 57 passed
 python -m lora_scratch.demo             # train adapter, compare generations</code></div>
 </section>
 
@@ -660,7 +660,7 @@ python -m lora_scratch.demo             # train adapter, compare generations</co
 <div class="projHead"><div><span class="num">Project 04</span><h2>A Crew That Asks Before It Acts</h2><p class="projName">Agent Orchestration System</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/agent-orchestration-system" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">A supervisor plans a goal and delegates to specialist agents — researcher, analyst, writer. Agents call schema-validated, allow-listed tools; memory persists in SQLite with TF-IDF recall; and any write step <b>pauses for a human</b> to approve, reject, or edit before it runs. Try it: run the task, then make the approval decision yourself.</p>
-<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">Pure Python · zero runtime dependencies</span><span class="chip">SQLite memory + audit trail</span><span class="chip">Human-in-the-loop state machine</span></div>
+<div class="chips"><span class="chip gold">77 tests passed</span><span class="chip">Pure Python · zero runtime dependencies</span><span class="chip">SQLite memory + audit trail</span><span class="chip">Human-in-the-loop state machine</span></div>
 
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — run a task end to end</span><span class="sim">Browser simulation · sample data</span></div>
@@ -702,7 +702,7 @@ python -m lora_scratch.demo             # train adapter, compare generations</co
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/agent-orchestration-system.git
 cd agent-orchestration-system &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 58 passed
+pytest                                  # 77 passed
 agent-orch --db /tmp/demo.db demo       # the exact scenario above</code></div>
 </section>
 
@@ -710,7 +710,7 @@ agent-orch --db /tmp/demo.db demo       # the exact scenario above</code></div>
 <div class="projHead"><div><span class="num">Project 05</span><h2>When Providers Fail, Traffic Doesn't</h2><p class="projName">LLM Gateway with Fallback Routing</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/llm-gateway-fallback-routing" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">One proxy every LLM call runs through: hashed team keys, token-bucket rate limits, reservation-based budgets, ordered provider failover, and circuit breakers. Try it: <b>kill the primary provider</b>, send requests, and watch retries, fallback, the breaker, and eventually a 429.</p>
-<div class="chips"><span class="chip gold">35 tests passed</span><span class="chip">FastAPI + httpx</span><span class="chip">Token bucket · budgets · circuit breakers</span><span class="chip">Prometheus metrics</span></div>
+<div class="chips"><span class="chip gold">64 tests passed</span><span class="chip">FastAPI + httpx</span><span class="chip">Token bucket · budgets · circuit breakers</span><span class="chip">Prometheus metrics</span></div>
 
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — team “alpha” sends requests</span><span class="sim">Browser simulation · invented demo prices</span></div>
@@ -739,7 +739,7 @@ agent-orch --db /tmp/demo.db demo       # the exact scenario above</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/llm-gateway-fallback-routing.git
 cd llm-gateway-fallback-routing &amp;&amp; pip install -e ".[dev]"
-pytest                        # 35 passed
+pytest                        # 64 passed
 python -m llm_gateway.demo    # scripted outage → fallback → 429</code></div>
 </section>
 
@@ -747,7 +747,7 @@ python -m llm_gateway.demo    # scripted outage → fallback → 429</code></div
 <div class="projHead"><div><span class="num">Project 06</span><h2>Answers With Receipts</h2><p class="projName">RAG Pipeline with Hybrid Search</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/rag-hybrid-search-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Retrieval over internal documents where every answer is checked against its evidence before it ships. BM25 and dense vectors rank side by side, reciprocal-rank fusion merges them, a reranker reorders, and citations must verify <b>verbatim</b> — or the answer is refused. The rankings below are computed live in your browser over the project's sample corpus.</p>
-<div class="chips"><span class="chip gold">42 tests passed</span><span class="chip">BM25 from scratch</span><span class="chip">512-dim hashing vectors</span><span class="chip">recall@5 1.000 · MRR 0.951 — on the included 24-question sample set only</span></div>
+<div class="chips"><span class="chip gold">72 tests passed</span><span class="chip">BM25 from scratch</span><span class="chip">512-dim hashing vectors</span><span class="chip">recall@5 1.000 · MRR 0.951 — on the included 24-question sample set only</span></div>
 
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — ask the sample handbook</span><span class="sim">Real BM25 + hashing-vector math in your browser · fictional sample corpus</span></div>
@@ -786,7 +786,7 @@ rag-hybrid query "How long are audit logs retained?" --index index.json</code></
 <div class="projHead"><div><span class="num">Project 07</span><h2>Ship Models Like Software</h2><p class="projName">LLM Eval Harness</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/llm-eval-harness" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Prompt changes ship blind without evals. This harness runs test cases through pluggable scorers — exact match, contains, regex, JSON schema, numeric tolerance — then compares runs to catch regressions before users do. Try it: run the baseline, then the candidate, and read the delta.</p>
-<div class="chips"><span class="chip gold">59 tests passed</span><span class="chip">5 scorer types</span><span class="chip">Run-to-run regression diff</span><span class="chip">HTML + JSON reports</span></div>
+<div class="chips"><span class="chip gold">80 tests passed</span><span class="chip">5 scorer types</span><span class="chip">Run-to-run regression diff</span><span class="chip">HTML + JSON reports</span></div>
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — baseline vs candidate prompt</span><span class="sim">Browser simulation · sample cases and model outputs</span></div>
 <div class="controls">
@@ -807,7 +807,7 @@ rag-hybrid query "How long are audit logs retained?" --index index.json</code></
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/llm-eval-harness.git
 cd llm-eval-harness &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 59 passed
+pytest                                  # 80 passed
 python -m eval_harness.demo             # baseline vs candidate, with diff</code></div>
 </section>
 
@@ -815,7 +815,7 @@ python -m eval_harness.demo             # baseline vs candidate, with diff</code
 <div class="projHead"><div><span class="num">Project 08</span><h2>Catch the Shift Before It Costs You</h2><p class="projName">ML Drift Detection Monitor</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/ml-drift-detection-monitor" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Models rot when the world moves. This monitor compares live feature distributions against the training reference with PSI, Kolmogorov–Smirnov, and Jensen–Shannon divergence — implemented from scratch — and raises a verdict before accuracy quietly tanks. Try it: flip between a stable batch and a drifted one.</p>
-<div class="chips"><span class="chip gold">34 tests passed</span><span class="chip">PSI · KS · JS divergence from scratch</span><span class="chip">Numeric + categorical features</span><span class="chip">Alerting + reports</span></div>
+<div class="chips"><span class="chip gold">65 tests passed</span><span class="chip">PSI · KS · JS divergence from scratch</span><span class="chip">Numeric + categorical features</span><span class="chip">Alerting + reports</span></div>
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — this week's batch vs training reference</span><span class="sim">Real PSI math in your browser · sample distributions</span></div>
 <div class="controls">
@@ -833,7 +833,7 @@ python -m eval_harness.demo             # baseline vs candidate, with diff</code
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/ml-drift-detection-monitor.git
 cd ml-drift-detection-monitor &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 34 passed
+pytest                                  # 65 passed
 python -m drift_monitor.demo            # stable vs drifted batch report</code></div>
 </section>
 
@@ -841,7 +841,7 @@ python -m drift_monitor.demo            # stable vs drifted batch report</code><
 <div class="projHead"><div><span class="num">Project 09</span><h2>Never Pay for the Same Answer Twice</h2><p class="projName">Semantic Cache for LLMs</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/semantic-cache-llm" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Users ask the same question a hundred ways; you shouldn't pay for a hundred identical answers. This cache embeds each prompt, serves near-duplicates from memory above a similarity threshold, and evicts by TTL + LRU. Try it: ask, then ask the same thing differently.</p>
-<div class="chips"><span class="chip gold">30 tests passed</span><span class="chip">Embedding similarity + threshold</span><span class="chip">TTL + LRU eviction</span><span class="chip">Hit-rate &amp; cost-saved stats</span></div>
+<div class="chips"><span class="chip gold">49 tests passed</span><span class="chip">Embedding similarity + threshold</span><span class="chip">TTL + LRU eviction</span><span class="chip">Hit-rate &amp; cost-saved stats</span></div>
 <div class="demo">
 <div class="demoBar"><span class="t">▶ Live demo — ask, paraphrase, hit the cache</span><span class="sim">Browser simulation · demo pricing, sample answers</span></div>
 <div class="controls">
@@ -877,7 +877,7 @@ python -m drift_monitor.demo            # stable vs drifted batch report</code><
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/semantic-cache-llm.git
 cd semantic-cache-llm &amp;&amp; pip install -e ".[dev]"
-pytest                                  # 30 passed
+pytest                                  # 49 passed
 python -m semantic_cache.demo           # paraphrases hitting the cache</code></div>
 </section>
 <!-- NEW-CATEGORIES-START -->
@@ -886,7 +886,7 @@ python -m semantic_cache.demo           # paraphrases hitting the cache</code></
 <div class="projHead"><div><span class="num">Project 10 · Banking &amp; IAM</span><h2>Catch the Fraud Before It Settles</h2><p class="projName">Banking Transaction Fraud Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/banking-transaction-fraud-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Streaming transaction scoring with velocity windows, impossible-travel detection, amount z-scores and reason codes on every decision — allow, review, or block in milliseconds.</p>
-<div class="chips"><span class="chip gold">55 tests passed</span><span class="chip">Precision 0.942 · Recall 0.916 (synthetic holdout)</span><span class="chip">Idempotent events</span><span class="chip">Reason codes</span></div>
+<div class="chips"><span class="chip gold">65 tests passed</span><span class="chip">Precision 0.942 · Recall 0.916 (synthetic holdout)</span><span class="chip">Idempotent events</span><span class="chip">Reason codes</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score a transaction stream</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;txn_8812  $42.10  grocery  NYC  device known \u2192 score 38  ALLOW&quot;, &quot;ok&quot;], [&quot;txn_8813  $1.00  digital goods  device NEW \u2192 card-testing pattern +260&quot;, &quot;warn&quot;], [&quot;txn_8814  $1.00  digital goods  40s later \u2192 velocity 1m spike +310&quot;, &quot;warn&quot;], [&quot;txn_8815  $890.00  electronics  London, 22 min after NYC txn \u2192 IMPOSSIBLE_TRAVEL +480&quot;, &quot;bad&quot;], [&quot;decision: score 912/1000 \u2192 BLOCK \u00b7 reasons: IMPOSSIBLE_TRAVEL, CARD_TESTING_PATTERN, DEVICE_CHANGE&quot;, &quot;bad&quot;], [&quot;duplicate txn_8815 replayed \u2192 deduped by transaction ID, no double decision&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Precision (block)</b><span class="big">0.942</span><br><small>synthetic holdout</small></div><div class="kpi"><b>Recall (flagged)</b><span class="big">0.988</span><br><small>synthetic holdout</small></div><div class="kpi"><b>F1 (block)</b><span class="big">0.929</span><br><small>seed 1234 holdout</small></div></div>
@@ -894,41 +894,41 @@ python -m semantic_cache.demo           # paraphrases hitting the cache</code></
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/banking-transaction-fraud-engine.git
 cd banking-transaction-fraud-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 55 tests</code></div>
+python -m pytest -q   # 65 tests</code></div>
 </section>
 <section class="project reveal" id="ledger" data-idx="11">
 <div class="projHead"><div><span class="num">Project 11 · Banking &amp; IAM</span><h2>Every Debit Has Its Credit</h2><p class="projName">Double-Entry Ledger Core</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/double-entry-ledger-core" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Bank-grade ledger: balanced journal entries or rejection, atomic idempotent transfers, holds and reversals that never mutate history, point-in-time balances.</p>
-<div class="chips"><span class="chip gold">60 tests passed</span><span class="chip">Property tests: always balances</span><span class="chip">Idempotency keys</span><span class="chip">Reversals, never edits</span></div>
+<div class="chips"><span class="chip gold">69 tests passed</span><span class="chip">Property tests: always balances</span><span class="chip">Idempotency keys</span><span class="chip">Reversals, never edits</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — post transfers and a reversal</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;open acct A $1,000 \u00b7 acct B $250&quot;, &quot;&quot;], [&quot;transfer A\u2192B $300  key=tx-1 \u2192 journal #101 balanced \u2713&quot;, &quot;ok&quot;], [&quot;transfer A\u2192B $300  key=tx-1 (retry) \u2192 same journal #101, no double-post&quot;, &quot;ok&quot;], [&quot;transfer B\u2192A $999 \u2192 REJECTED insufficient funds&quot;, &quot;bad&quot;], [&quot;hold on A $200 \u2192 available $500, posted $700&quot;, &quot;warn&quot;], [&quot;reverse journal #101 \u2192 new entry #104, history untouched&quot;, &quot;ok&quot;], [&quot;trial balance: debits = credits \u2713 ledger balances&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
-<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">60</span><br><small>incl. seeded property tests</small></div><div class="kpi"><b>Throughput</b><span class="big">3.1k–7.1k/s</span><br><small>transfers, median of 3 runs</small></div><div class="kpi"><b>Invariant</b><span class="big">Σ debits = Σ credits</span><br><small>enforced or rejected</small></div></div>
+<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">69</span><br><small>incl. seeded property tests</small></div><div class="kpi"><b>Throughput</b><span class="big">3.1k–7.1k/s</span><br><small>transfers, median of 3 runs</small></div><div class="kpi"><b>Invariant</b><span class="big">Σ debits = Σ credits</span><br><small>enforced or rejected</small></div></div>
 <div class="simLog">Press “Run simulation” — the trial balance must return to zero after every operation.</div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/double-entry-ledger-core.git
 cd double-entry-ledger-core &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 60 tests</code></div>
+python -m pytest -q   # 69 tests</code></div>
 </section>
 <section class="project reveal" id="iam" data-idx="12">
 <div class="projHead"><div><span class="num">Project 12 · Banking &amp; IAM</span><h2>Explicit Deny Always Wins</h2><p class="projName">IAM Policy Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/iam-policy-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">AWS-IAM-style authorization from scratch: wildcard actions/resources, condition operators, permission boundaries, role chains, and a decision trace for every allow/deny.</p>
-<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">Deny-overrides evaluation</span><span class="chip">CIDR / date / numeric conditions</span><span class="chip">Escalation analyzer</span></div>
+<div class="chips"><span class="chip gold">71 tests passed</span><span class="chip">Deny-overrides evaluation</span><span class="chip">CIDR / date / numeric conditions</span><span class="chip">Escalation analyzer</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — evaluate access requests</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;Allow s3:GetObject on arn:\u2026:reports/*  +  Deny s3:* when IpAddress \u2209 10.0.0.0/8&quot;, &quot;&quot;], [&quot;req: GetObject reports/q4.csv from 10.0.4.9 \u2192 ALLOW (stmt 1)&quot;, &quot;ok&quot;], [&quot;req: GetObject reports/q4.csv from 203.0.113.7 \u2192 DENY (stmt 2, explicit)&quot;, &quot;bad&quot;], [&quot;req: s3:DeleteObject reports/q4.csv \u2192 DENY (no allow statement)&quot;, &quot;bad&quot;], [&quot;permission boundary \u2229 identity policy \u2192 effective = intersection&quot;, &quot;warn&quot;], [&quot;analyzer: role can iam:PassRole + ec2:RunInstances \u2192 ESCALATION PATH flagged&quot;, &quot;warn&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
-<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">58</span><br><small>all passing</small></div><div class="kpi"><b>Evaluation</b><span class="big">deny &gt; allow</span><br><small>explicit deny wins</small></div><div class="kpi"><b>Analyzer</b><span class="big">PassRole paths</span><br><small>privilege-escalation finder</small></div></div>
+<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">71</span><br><small>all passing</small></div><div class="kpi"><b>Evaluation</b><span class="big">deny &gt; allow</span><br><small>explicit deny wins</small></div><div class="kpi"><b>Analyzer</b><span class="big">PassRole paths</span><br><small>privilege-escalation finder</small></div></div>
 <div class="simLog">Press “Run simulation” — each request gets a trace naming the deciding statement.</div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/iam-policy-engine.git
 cd iam-policy-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 58 tests</code></div>
+python -m pytest -q   # 71 tests</code></div>
 </section>
 <section class="project reveal" id="mfa" data-idx="13">
 <div class="projHead"><div><span class="num">Project 13 · Banking &amp; IAM</span><h2>Step Up Only When It Smells Wrong</h2><p class="projName">Identity Risk &amp; MFA Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/identity-risk-mfa-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Adaptive authentication: impossible travel, new device, IP reputation and failure velocity feed a risk score → allow, step-up MFA (TOTP from scratch, RFC 6238), or block.</p>
-<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">Attack detection 89.3% (synthetic)</span><span class="chip">False step-up 0.60%</span><span class="chip">TOTP RFC 4226/6238 vectors</span></div>
+<div class="chips"><span class="chip gold">64 tests passed</span><span class="chip">Attack detection 89.3% (synthetic)</span><span class="chip">False step-up 0.60%</span><span class="chip">TOTP RFC 4226/6238 vectors</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score login attempts</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;login NYC \u00b7 known device \u00b7 usual hour \u2192 risk 12  ALLOW&quot;, &quot;ok&quot;], [&quot;login NYC \u00b7 NEW device \u2192 risk 47  STEP-UP MFA (TOTP)&quot;, &quot;warn&quot;], [&quot;TOTP code verified \u00b7 replay of same code \u2192 REJECTED&quot;, &quot;ok&quot;], [&quot;login Berlin 35 min after NYC login \u2192 IMPOSSIBLE_TRAVEL risk 88  BLOCK&quot;, &quot;bad&quot;], [&quot;40 failed passwords / 2 min from one IP \u2192 velocity lockout&quot;, &quot;bad&quot;], [&quot;refresh token rotated \u00b7 old token reuse \u2192 session revoked&quot;, &quot;warn&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Attack detection</b><span class="big">89.3%</span><br><small>839/940 synthetic</small></div><div class="kpi"><b>False step-up</b><span class="big">0.60%</span><br><small>12/2,000 normal logins</small></div><div class="kpi"><b>Brute-force detection</b><span class="big">100%</span><br><small>240/240 synthetic</small></div></div>
@@ -936,14 +936,14 @@ python -m pytest -q   # 58 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/identity-risk-mfa-engine.git
 cd identity-risk-mfa-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 54 tests</code></div>
+python -m pytest -q   # 64 tests</code></div>
 </section>
 <section class="catHead reveal" id="healthcare"><p class="eyebrow">Category · Medical</p><h2>Healthcare</h2><p>Six systems across the medical data stack: FHIR interoperability and data quality, clinical NLP de-identification, readmission risk, sepsis early warning, prior-authorization evidence pipelines, and claims anomaly detection. Synthetic patients only — no PHI.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/healthcare.md" target="_blank" rel="noopener">Detailed documentation — Healthcare ↗</a></section>
 <section class="project reveal" id="fhir" data-idx="14">
 <div class="projHead"><div><span class="num">Project 14 · Healthcare</span><h2>Clinical Data You Can Actually Trust</h2><p class="projName">FHIR Data Quality Pipeline</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/fhir-data-quality-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">FHIR R4 validation with profile checks, code-system validation, unit normalization, duplicate and orphan-reference detection, Safe-Harbor de-identification, and cohort export.</p>
-<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">200/200 injected defects caught</span><span class="chip">4.6k–26.7k resources/sec</span><span class="chip">De-identification</span></div>
+<div class="chips"><span class="chip gold">67 tests passed</span><span class="chip">200/200 injected defects caught</span><span class="chip">4.6k–26.7k resources/sec</span><span class="chip">De-identification</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — validate a FHIR bundle</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;ingest bundle: Patient \u00d71000, Observation, Encounter, Condition\u2026&quot;, &quot;&quot;], [&quot;Observation missing valueQuantity \u2192 DEFECT missing-field&quot;, &quot;bad&quot;], [&quot;LOINC code malformed \u2192 DEFECT bad-code&quot;, &quot;bad&quot;], [&quot;duplicate resource id \u2192 DEFECT duplicate&quot;, &quot;warn&quot;], [&quot;Encounter \u2192 Patient/9999 not in bundle \u2192 DEFECT orphan-reference&quot;, &quot;bad&quot;], [&quot;glucose 5.5 mmol/L \u2192 normalized 99 mg/dL \u2713&quot;, &quot;ok&quot;], [&quot;de-identify: 18 identifier types removed/generalized, dates shifted&quot;, &quot;ok&quot;], [&quot;quality report: completeness / validity / conformance per resource&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Defects caught</b><span class="big">200/200</span><br><small>100%, synthetic bundle</small></div><div class="kpi"><b>Throughput</b><span class="big">4.6k–26.7k/s</span><br><small>resources validated</small></div><div class="kpi"><b>Bundle</b><span class="big">7,936 resources</span><br><small>1,000 synthetic patients</small></div></div>
@@ -951,13 +951,13 @@ python -m pytest -q   # 54 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/fhir-data-quality-pipeline.git
 cd fhir-data-quality-pipeline &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 58 tests</code></div>
+python -m pytest -q   # 67 tests</code></div>
 </section>
 <section class="project reveal" id="clinical-nlp" data-idx="15">
 <div class="projHead"><div><span class="num">Project 15 · Healthcare</span><h2>Strip the PHI, Keep the Medicine</h2><p class="projName">Clinical NLP De-identification</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/clinical-nlp-deidentification" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">De-identify clinical notes across HIPAA Safe Harbor types while extracting conditions, medications and labs — with negation and family-history detection so &#x27;denies chest pain&#x27; is not chest pain.</p>
-<div class="chips"><span class="chip gold">58 tests passed</span><span class="chip">20 PHI types evaluated</span><span class="chip">Negation accuracy 1.000 (synthetic)</span><span class="chip">Consistent surrogates</span></div>
+<div class="chips"><span class="chip gold">65 tests passed</span><span class="chip">20 PHI types evaluated</span><span class="chip">Negation accuracy 1.000 (synthetic)</span><span class="chip">Consistent surrogates</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — de-identify a discharge note</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;note: &#x27;John Miller, MRN 8841207, seen 03/14/2026\u2026&#x27;&quot;, &quot;&quot;], [&quot;PHI: NAME\u2192[PATIENT_1]  MRN\u2192[ID_1]  DATE\u2192shifted +17d&quot;, &quot;warn&quot;], [&quot;&#x27;denies chest pain&#x27; \u2192 condition chest-pain NEGATED&quot;, &quot;ok&quot;], [&quot;&#x27;mother had diabetes&#x27; \u2192 experiencer FAMILY, not patient&quot;, &quot;ok&quot;], [&quot;&#x27;metformin 500mg BID&#x27; \u2192 medication + dose extracted&quot;, &quot;ok&quot;], [&quot;&#x27;A1c 7.2%&#x27; \u2192 lab extracted with value + unit&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>PHI types</b><span class="big">20</span><br><small>per-type P/R reported</small></div><div class="kpi"><b>Negation accuracy</b><span class="big">1.000</span><br><small>synthetic gold set</small></div><div class="kpi"><b>Experiencer accuracy</b><span class="big">1.000</span><br><small>patient vs family</small></div></div>
@@ -965,13 +965,13 @@ python -m pytest -q   # 58 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/clinical-nlp-deidentification.git
 cd clinical-nlp-deidentification &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 58 tests</code></div>
+python -m pytest -q   # 65 tests</code></div>
 </section>
 <section class="project reveal" id="readmission" data-idx="16">
 <div class="projHead"><div><span class="num">Project 16 · Healthcare</span><h2>Who Comes Back in 30 Days?</h2><p class="projName">Readmission Risk Predictor</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/readmission-risk-predictor" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">30-day readmission risk with a from-scratch model, Charlson comorbidity index, calibration and fairness slices, and per-patient risk drivers for care-management outreach.</p>
-<div class="chips"><span class="chip gold">56 tests passed</span><span class="chip">Top-decile lift 2.5× (synthetic)</span><span class="chip">AUC ~0.76, calibrated</span><span class="chip">Fairness slices</span></div>
+<div class="chips"><span class="chip gold">65 tests passed</span><span class="chip">Top-decile lift 2.5× (synthetic)</span><span class="chip">AUC ~0.76, calibrated</span><span class="chip">Fairness slices</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score a discharge cohort</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;cohort n=1,500 synthetic admissions \u00b7 prevalence 21.4%&quot;, &quot;&quot;], [&quot;patient: 3 prior admissions, Charlson 6, LOS 9d \u2192 risk 0.71&quot;, &quot;bad&quot;], [&quot;drivers: prior admissions +, comorbidity +, discharge to SNF +&quot;, &quot;warn&quot;], [&quot;patient: 0 prior, Charlson 1, LOS 2d \u2192 risk 0.09&quot;, &quot;ok&quot;], [&quot;top decile \u2192 care-management intervention list exported&quot;, &quot;ok&quot;], [&quot;calibration gap by sex +0.013 / +0.002 \u2014 reported, not hidden&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Top-decile rate</b><span class="big">52.7%</span><br><small>vs 21.4% base (synthetic)</small></div><div class="kpi"><b>Lift</b><span class="big">2.5×</span><br><small>where outreach focuses</small></div><div class="kpi"><b>AUC by sex</b><span class="big">0.755 / 0.756</span><br><small>F / M fairness slice</small></div></div>
@@ -979,13 +979,13 @@ python -m pytest -q   # 58 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/readmission-risk-predictor.git
 cd readmission-risk-predictor &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 56 tests</code></div>
+python -m pytest -q   # 65 tests</code></div>
 </section>
 <section class="project reveal" id="sepsis" data-idx="17">
 <div class="projHead"><div><span class="num">Project 17 · Healthcare</span><h2>Hours Earlier, Without Alarm Fatigue</h2><p class="projName">Sepsis Early Warning Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/sepsis-early-warning-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Streaming vitals and labs scored with qSOFA/SIRS and trend detection, alert suppression and escalation — sensitivity before onset with a false-alert budget.</p>
-<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">89.1% sensitivity pre-onset (synthetic)</span><span class="chip">Median lead 1.5 h</span><span class="chip">Alert suppression</span></div>
+<div class="chips"><span class="chip gold">61 tests passed</span><span class="chip">89.1% sensitivity pre-onset (synthetic)</span><span class="chip">Median lead 1.5 h</span><span class="chip">Alert suppression</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — stream vitals for one patient</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;t+0h  HR 88  RR 16  Temp 37.1  qSOFA 0 \u2192 routine&quot;, &quot;ok&quot;], [&quot;t+6h  HR 104 RR 22  Temp 38.4  SIRS 3 \u2192 WATCH&quot;, &quot;warn&quot;], [&quot;t+9h  lactate 2.6 \u00b7 SBP 98 \u2192 WARNING alert (suppression window set)&quot;, &quot;warn&quot;], [&quot;repeat vitals 15 min later \u2192 suppressed, no duplicate alarm&quot;, &quot;ok&quot;], [&quot;t+10.5h synthetic onset \u2014 alert led by 1.5 h&quot;, &quot;bad&quot;], [&quot;well patient transient fever \u2192 watch only, never warned&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Sensitivity pre-onset</b><span class="big">89.1%</span><br><small>warning+ ≤12h ahead</small></div><div class="kpi"><b>Median lead time</b><span class="big">1.5 h</span><br><small>IQR 0.8–2.2 h</small></div><div class="kpi"><b>False-alert share</b><span class="big">15.4%</span><br><small>of warning+ alerts</small></div></div>
@@ -993,13 +993,13 @@ python -m pytest -q   # 56 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/sepsis-early-warning-engine.git
 cd sepsis-early-warning-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 54 tests</code></div>
+python -m pytest -q   # 61 tests</code></div>
 </section>
 <section class="project reveal" id="priorauth" data-idx="18">
 <div class="projHead"><div><span class="num">Project 18 · Healthcare</span><h2>Evidence Checklists, With Citations</h2><p class="projName">Prior Authorization Pipeline</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/prior-authorization-llm-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">BM25 retrieval over policy criteria plus structured extraction from auth requests, producing an approve-ready evidence checklist — missing items listed, never auto-denied.</p>
-<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">Extraction accuracy 1.000 (synthetic n=240)</span><span class="chip">BM25 from scratch</span><span class="chip">Human-in-loop</span></div>
+<div class="chips"><span class="chip gold">61 tests passed</span><span class="chip">Extraction accuracy 1.000 (synthetic n=240)</span><span class="chip">BM25 from scratch</span><span class="chip">Human-in-loop</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — check an auth request against policy</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;request: MRI lumbar spine \u00b7 dx M54.5 \u00b7 PT 6 weeks documented&quot;, &quot;&quot;], [&quot;BM25 \u2192 policy \u00a74.2 imaging criteria retrieved&quot;, &quot;ok&quot;], [&quot;\u2713 conservative treatment \u22656 weeks \u2014 cited \u00a74.2(a)&quot;, &quot;ok&quot;], [&quot;\u2713 diagnosis code present \u2014 cited \u00a74.2(b)&quot;, &quot;ok&quot;], [&quot;\u2717 red-flag screening note MISSING \u2192 listed for human reviewer&quot;, &quot;warn&quot;], [&quot;output: approve-ready checklist, no auto-denial issued&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Extraction accuracy</b><span class="big">1.000</span><br><small>procedure/diagnosis, n=240</small></div><div class="kpi"><b>Retrieval top-doc</b><span class="big">1.000</span><br><small>BM25, synthetic policies</small></div><div class="kpi"><b>Missing-evidence F1</b><span class="big">1.000</span><br><small>vs gold labels</small></div></div>
@@ -1007,13 +1007,13 @@ python -m pytest -q   # 54 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/prior-authorization-llm-pipeline.git
 cd prior-authorization-llm-pipeline &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 54 tests</code></div>
+python -m pytest -q   # 61 tests</code></div>
 </section>
 <section class="project reveal" id="claims" data-idx="19">
 <div class="projHead"><div><span class="num">Project 19 · Healthcare</span><h2>Find the Fraud in 8,946 Claims</h2><p class="projName">Claims Anomaly Detection</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/claims-anomaly-detection" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Payer-side fraud/waste/abuse detection: upcoding vs peers, duplicates, impossible days, unbundling and amount outliers — ranked cases with reason codes and dollar exposure.</p>
-<div class="chips"><span class="chip gold">43 tests passed</span><span class="chip">Overall F1 0.972 (synthetic)</span><span class="chip">880 planted anomalies</span><span class="chip">$118k exposure flagged</span></div>
+<div class="chips"><span class="chip gold">50 tests passed</span><span class="chip">Overall F1 0.972 (synthetic)</span><span class="chip">880 planted anomalies</span><span class="chip">$118k exposure flagged</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — run detectors over synthetic claims</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;8,946 claims \u00b7 56 providers \u00b7 detectors never read ground-truth labels&quot;, &quot;&quot;], [&quot;provider level-5 E/M share 66% vs peers 15% (z=13.5) \u2192 UPCODING&quot;, &quot;bad&quot;], [&quot;exact resubmission \u00d7120 \u2192 DUPLICATE_CLAIM&quot;, &quot;bad&quot;], [&quot;timed units = 21.5 h in one provider-day \u2192 IMPOSSIBLE_DAY&quot;, &quot;warn&quot;], [&quot;component codes billed instead of panel \u2192 UNBUNDLING&quot;, &quot;warn&quot;], [&quot;cases ranked with reason codes + $ exposure for investigators&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Overall F1</b><span class="big">0.972</span><br><small>P 0.945 · R 1.000 synthetic</small></div><div class="kpi"><b>Claims scanned</b><span class="big">8,946</span><br><small>56 providers</small></div><div class="kpi"><b>Exposure flagged</b><span class="big">$118,034</span><br><small>estimated, synthetic</small></div></div>
@@ -1021,14 +1021,14 @@ python -m pytest -q   # 54 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/claims-anomaly-detection.git
 cd claims-anomaly-detection &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 43 tests</code></div>
+python -m pytest -q   # 50 tests</code></div>
 </section>
 <section class="catHead reveal" id="hardware-chip"><p class="eyebrow">Category · Silicon</p><h2>Hardware &amp; Chip</h2><p>GPU performance modeling, datacenter GPU fleet telemetry, a RISC-V CPU emulator with pipeline timing, EDA floorplan placement, and a constrained-random verification testbench. Simulations, labelled as such.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/hardware-chip.md" target="_blank" rel="noopener">Detailed documentation — Hardware &amp; Chip ↗</a></section>
 <section class="project reveal" id="gpu-kernel" data-idx="20">
 <div class="projHead"><div><span class="num">Project 20 · Hardware &amp; Chip</span><h2>CUDA Performance, No GPU Required</h2><p class="projName">GPU Kernel Performance Simulator</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/gpu-kernel-performance-simulator" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Occupancy, memory coalescing, shared-memory tiling traffic and a roofline model — predict whether a kernel is memory- or compute-bound before you rent the GPU.</p>
-<div class="chips"><span class="chip gold">59 tests passed</span><span class="chip">Roofline 393/400 correct (synthetic)</span><span class="chip">Tiling 63.5× less traffic</span><span class="chip">0.00% traffic error vs schedule sim</span></div>
+<div class="chips"><span class="chip gold">68 tests passed</span><span class="chip">Roofline 393/400 correct (synthetic)</span><span class="chip">Tiling 63.5× less traffic</span><span class="chip">0.00% traffic error vs schedule sim</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — profile a matmul kernel</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;kernel: matmul 4096\u00b3 naive \u2192 550 GB global traffic, memory-bound&quot;, &quot;bad&quot;], [&quot;tile T=32 shared memory \u2192 17.25 GB (31.9\u00d7 less)&quot;, &quot;warn&quot;], [&quot;tile T=64 \u2192 8.66 GB, 15.88 FLOP/byte \u2014 crosses ridge point&quot;, &quot;ok&quot;], [&quot;warp load stride-1 \u2192 4 transactions, 100% coalescing efficiency&quot;, &quot;ok&quot;], [&quot;stride-32 \u2192 32 transactions, 12.5% efficiency&quot;, &quot;bad&quot;], [&quot;256 threads \u00b7 40 regs \u00b7 16 KiB shared \u2192 75% occupancy, register-limited&quot;, &quot;warn&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Tiled T=64 traffic</b><span class="big">8.66 GB</span><br><small>63.5× less, 4096³ matmul</small></div><div class="kpi"><b>Roofline accuracy</b><span class="big">98.2%</span><br><small>393/400 synthetic kernels</small></div><div class="kpi"><b>Occupancy example</b><span class="big">75%</span><br><small>6 blocks/SM, register-limited</small></div></div>
@@ -1036,13 +1036,13 @@ python -m pytest -q   # 43 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/gpu-kernel-performance-simulator.git
 cd gpu-kernel-performance-simulator &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 59 tests</code></div>
+python -m pytest -q   # 68 tests</code></div>
 </section>
 <section class="project reveal" id="gpu-fleet" data-idx="21">
 <div class="projHead"><div><span class="num">Project 21 · Hardware &amp; Chip</span><h2>Drain the GPU Before It Fails</h2><p class="projName">GPU Fleet Telemetry Monitor</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/gpu-fleet-telemetry-monitor" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">DCGM-style fleet health: thermal-throttle prediction, ECC error escalation, clock-drop and NVLink anomaly detection, straggler identification — with drain recommendations.</p>
-<div class="chips"><span class="chip gold">57 tests passed</span><span class="chip">15/15 faults caught pre-severe (simulated)</span><span class="chip">Mean lead 22.8 min</span><span class="chip">0 false episodes</span></div>
+<div class="chips"><span class="chip gold">64 tests passed</span><span class="chip">15/15 faults caught pre-severe (simulated)</span><span class="chip">Mean lead 22.8 min</span><span class="chip">0 false episodes</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — monitor a 64-GPU fleet</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;64 GPUs \u00d7 360 min telemetry streaming\u2026&quot;, &quot;&quot;], [&quot;gpu-17 temp slope + power headroom \u2192 THROTTLE PREDICTED&quot;, &quot;warn&quot;], [&quot;gpu-42 ECC corrected errors accelerating \u2192 escalation watch&quot;, &quot;warn&quot;], [&quot;gpu-09 SM clock \u221222%, utilization straggler vs peers \u2192 flagged&quot;, &quot;bad&quot;], [&quot;gpu-31 NVLink errors at link-failure rate \u2192 DRAIN recommended&quot;, &quot;bad&quot;], [&quot;15/15 faults alerted before severe event \u00b7 0 false episodes&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Faults pre-detected</b><span class="big">15/15</span><br><small>100%, simulated fleet</small></div><div class="kpi"><b>Mean lead time</b><span class="big">22.8 min</span><br><small>median 21.3 min</small></div><div class="kpi"><b>Alert precision</b><span class="big">100%</span><br><small>75 deduplicated episodes</small></div></div>
@@ -1050,27 +1050,27 @@ python -m pytest -q   # 59 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/gpu-fleet-telemetry-monitor.git
 cd gpu-fleet-telemetry-monitor &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 57 tests</code></div>
+python -m pytest -q   # 64 tests</code></div>
 </section>
 <section class="project reveal" id="riscv" data-idx="22">
 <div class="projHead"><div><span class="num">Project 22 · Hardware &amp; Chip</span><h2>An ISA, Executed Honestly</h2><p class="projName">RISC-V CPU Emulator</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/riscv-cpu-emulator" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">RV32I fetch/decode/execute with assembler, disassembler, traps, and a 5-stage pipeline timing model — hazards, forwarding, stall counting and CPI per program.</p>
-<div class="chips"><span class="chip gold">54 tests passed</span><span class="chip">RV32I + assembler</span><span class="chip">Forwarding worth 26–40% cycles</span><span class="chip">Exact cycle accounting</span></div>
+<div class="chips"><span class="chip gold">61 tests passed</span><span class="chip">RV32I + assembler</span><span class="chip">Forwarding worth 26–40% cycles</span><span class="chip">Exact cycle accounting</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — run fibonacci on the emulator</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;assemble fib.s \u2192 RV32I machine code&quot;, &quot;&quot;], [&quot;execute: addi / add / bne loop \u00b7 registers tracked&quot;, &quot;ok&quot;], [&quot;pipeline: RAW hazard \u2192 forwarding path taken, 0 stall&quot;, &quot;ok&quot;], [&quot;load-use hazard \u2192 1 stall inserted (exact accounting)&quot;, &quot;warn&quot;], [&quot;fibonacci memory: [3, 7, 8, 14, 19, 26, 30, 42, 58, 65, 73, 91]&quot;, &quot;ok&quot;], [&quot;CPI reported with and without forwarding&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
-<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">54</span><br><small>all passing</small></div><div class="kpi"><b>Forwarding gain</b><span class="big">26–40%</span><br><small>of cycles on kernels</small></div><div class="kpi"><b>Fibonacci output</b><span class="big">[3,7,8,14,19…]</span><br><small>test-pinned</small></div></div>
+<div class="kpis"><div class="kpi"><b>Tests</b><span class="big">61</span><br><small>all passing</small></div><div class="kpi"><b>Forwarding gain</b><span class="big">26–40%</span><br><small>of cycles on kernels</small></div><div class="kpi"><b>Fibonacci output</b><span class="big">[3,7,8,14,19…]</span><br><small>test-pinned</small></div></div>
 <div class="simLog">Press “Run simulation” — forwarding vs stalls, counted cycle by cycle.</div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/riscv-cpu-emulator.git
 cd riscv-cpu-emulator &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 54 tests</code></div>
+python -m pytest -q   # 61 tests</code></div>
 </section>
 <section class="project reveal" id="chip-placer" data-idx="23">
 <div class="projHead"><div><span class="num">Project 23 · Hardware &amp; Chip</span><h2>Anneal the Floorplan</h2><p class="projName">Chip Floorplan Placer</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/chip-floorplan-placer" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">EDA placement optimization: simulated annealing over block positions with HPWL wirelength, overlap penalties, fixed-outline constraints and congestion estimation.</p>
-<div class="chips"><span class="chip gold">44 tests passed</span><span class="chip">HPWL −65.2% vs random (120 blocks, synthetic)</span><span class="chip">Zero overlap, legal placement</span><span class="chip">~17k iterations/sec pure Python</span></div>
+<div class="chips"><span class="chip gold">52 tests passed</span><span class="chip">HPWL −65.2% vs random (120 blocks, synthetic)</span><span class="chip">Zero overlap, legal placement</span><span class="chip">~17k iterations/sec pure Python</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — place a synthetic netlist</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;netlist 120 blocks \u00b7 360 nets \u00b7 random HPWL 29,710 (overlapping)&quot;, &quot;bad&quot;], [&quot;greedy placement HPWL 10,919 \u00b7 overlap 222&quot;, &quot;warn&quot;], [&quot;anneal: displace/swap/rotate \u00b7 incremental delta scoring&quot;, &quot;warn&quot;], [&quot;temperature cools \u00b7 acceptance 31\u201333%&quot;, &quot;warn&quot;], [&quot;legalize + refine \u2192 HPWL 10,338.9 \u00b7 overlap 0.00 \u2713&quot;, &quot;ok&quot;], [&quot;congestion grid: RUDY-style demand + hotspot cells exported&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>SA HPWL (120 blocks)</b><span class="big">10,338.9</span><br><small>−65.2% vs random, synthetic</small></div><div class="kpi"><b>Overlap</b><span class="big">0.00</span><br><small>fully legal placement</small></div><div class="kpi"><b>Speed</b><span class="big">~17k iter/s</span><br><small>incremental evaluation</small></div></div>
@@ -1078,13 +1078,13 @@ python -m pytest -q   # 54 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/chip-floorplan-placer.git
 cd chip-floorplan-placer &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 44 tests</code></div>
+python -m pytest -q   # 52 tests</code></div>
 </section>
 <section class="project reveal" id="hw-verify" data-idx="24">
 <div class="projHead"><div><span class="num">Project 24 · Hardware &amp; Chip</span><h2>Prove the Testbench Can Fail</h2><p class="projName">Hardware Verification Testbench</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/hardware-verification-testbench" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">UVM-inspired constrained-random verification in Python: DUTs with reference models, functional coverage bins and crosses, scoreboards, and seeded bug injection.</p>
-<div class="chips"><span class="chip gold">59 tests passed</span><span class="chip">100% coverage closure (3 DUTs)</span><span class="chip">Bug-injection catalog</span><span class="chip">Scoreboard vs reference</span></div>
+<div class="chips"><span class="chip gold">65 tests passed</span><span class="chip">100% coverage closure (3 DUTs)</span><span class="chip">Bug-injection catalog</span><span class="chip">Scoreboard vs reference</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — close coverage on a FIFO</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;DUT FIFO depth-8 \u00b7 constrained-random stimulus running&quot;, &quot;&quot;], [&quot;coverage 61% \u2192 bins filling, crosses tracked&quot;, &quot;warn&quot;], [&quot;scoreboard: DUT vs reference model, 0 mismatches&quot;, &quot;ok&quot;], [&quot;coverage 29/29 = 100% CLOSURE at 250 transactions&quot;, &quot;ok&quot;], [&quot;inject seeded bug \u2192 scoreboard FAILS as designed&quot;, &quot;bad&quot;], [&quot;bug catalog proves the bench catches real defects&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>FIFO coverage</b><span class="big">29/29 bins</span><br><small>100%, 250 txns seed 42</small></div><div class="kpi"><b>ALU coverage</b><span class="big">76/76 bins</span><br><small>100% closure</small></div><div class="kpi"><b>Cache coverage</b><span class="big">54/54 bins</span><br><small>100% closure</small></div></div>
@@ -1092,14 +1092,14 @@ python -m pytest -q   # 44 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/hardware-verification-testbench.git
 cd hardware-verification-testbench &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 59 tests</code></div>
+python -m pytest -q   # 65 tests</code></div>
 </section>
 <section class="catHead reveal" id="fde-business"><p class="eyebrow">Category · Forward Deployed</p><h2>FDE Business Systems</h2><p>Six systems built the way a Forward Deployed Engineer ships with a customer: support-ticket triage with SLA risk and approval gates, revenue-leakage reconciliation, supply-chain delay and stockout pricing, churn save-play selection under capacity and budget, field-service dispatch optimization, and enterprise data-migration validation with a cutover gate. Synthetic business data only — every metric labelled.</p><a class="catDocs" href="https://github.com/shashank-builds-ai/shashank-builds-ai/blob/main/docs/fde-business-systems.md" target="_blank" rel="noopener">Detailed documentation — FDE Business Systems ↗</a></section>
 <section class="project reveal" id="support-triage" data-idx="25">
 <div class="projHead"><div><span class="num">Project 25 · FDE Business Systems</span><h2>Route the Fire Before It Breaches</h2><p class="projName">Support Ticket Triage Copilot</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/support-ticket-triage-copilot" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Enterprise support triage: category + S1–S4 severity classification, SLA breach-risk scoring, near-duplicate detection, skill/capacity routing, and next-best-action planning behind a human-approval gate for money, credentials, and security actions.</p>
-<div class="chips"><span class="chip gold">68 tests passed</span><span class="chip">Category accuracy 0.943 (synthetic)</span><span class="chip">Severity accuracy 0.908</span><span class="chip">SLA-risk AUC 0.775</span></div>
+<div class="chips"><span class="chip gold">76 tests passed</span><span class="chip">Category accuracy 0.943 (synthetic)</span><span class="chip">Severity accuracy 0.908</span><span class="chip">SLA-risk AUC 0.775</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — triage an enterprise ticket queue</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;ticket: &#x27;SSO login failing for all admins&#x27; → category identity, severity S1&quot;, &quot;bad&quot;], [&quot;SLA breach risk 0.87 — elapsed window + enterprise tier + 2 reopens&quot;, &quot;warn&quot;], [&quot;duplicate check: 3 near-identical tickets merged into one incident&quot;, &quot;warn&quot;], [&quot;routing: identity queue, senior owner, least-loaded (capacity checked)&quot;, &quot;ok&quot;], [&quot;next-best-action: status update + workaround — human approval required (S1)&quot;, &quot;warn&quot;], [&quot;audit trail written · resubmission idempotent, no double-routing&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Category accuracy</b><span class="big">0.943</span><br><small>400 synthetic tickets</small></div><div class="kpi"><b>SLA-risk AUC</b><span class="big">0.775</span><br><small>precision@25 0.72</small></div><div class="kpi"><b>Duplicate F1</b><span class="big">~0.89</span><br><small>precision 0.881 / recall 0.894</small></div></div>
@@ -1107,14 +1107,14 @@ python -m pytest -q   # 59 tests</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/support-ticket-triage-copilot.git
 cd support-ticket-triage-copilot &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 68 tests
+python -m pytest -q   # 76 tests
 support-triage demo</code></div>
 </section>
 <section class="project reveal" id="revenue-leakage" data-idx="26">
 <div class="projHead"><div><span class="num">Project 26 · FDE Business Systems</span><h2>Find the Money You Already Earned</h2><p class="projName">Revenue Leakage Detection Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/revenue-leakage-detection-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">SaaS billing reconciliation: expected charge from contract + usage (tiers, seats, proration, discount caps) vs actual invoices, with leakage split into unbilled usage, underpricing, stale price, missing/duplicate invoice, and discount overrun — each with evidence lines.</p>
-<div class="chips"><span class="chip gold">49 tests passed</span><span class="chip">Recall 1.000 (synthetic)</span><span class="chip">Dollar capture 99.98%</span><span class="chip">Decimal money, no float drift</span></div>
+<div class="chips"><span class="chip gold">57 tests passed</span><span class="chip">Recall 1.000 (synthetic)</span><span class="chip">Dollar capture 99.98%</span><span class="chip">Decimal money, no float drift</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — audit contracts vs usage vs invoices</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;account Acme: contract 200 seats, usage 1.2M events, invoice $18,400&quot;, &quot;&quot;], [&quot;expected charge recomputed: base + tiers + overage − capped discount&quot;, &quot;warn&quot;], [&quot;unbilled usage found: 180k events above allowance never invoiced&quot;, &quot;bad&quot;], [&quot;stale price: legacy rate card still applied after renewal&quot;, &quot;bad&quot;], [&quot;duplicate invoice flagged as credit owed — not double-counted&quot;, &quot;warn&quot;], [&quot;recovery queue ranked by amount × confidence × age&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Recall</b><span class="big">1.000</span><br><small>300 synthetic accounts</small></div><div class="kpi"><b>Dollar capture</b><span class="big">99.98%</span><br><small>$71,243 of $71,256 injected</small></div><div class="kpi"><b>Precision</b><span class="big">0.886</span><br><small>metering noise = FP source</small></div></div>
@@ -1122,14 +1122,14 @@ support-triage demo</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/revenue-leakage-detection-engine.git
 cd revenue-leakage-detection-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 49 tests
+python -m pytest -q   # 57 tests
 revenue-leakage demo</code></div>
 </section>
 <section class="project reveal" id="supply-chain" data-idx="27">
 <div class="projHead"><div><span class="num">Project 27 · FDE Business Systems</span><h2>Expedite Only What Pays</h2><p class="projName">Supply Chain Delay Risk Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/supply-chain-delay-risk-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Shipment delay probability + inventory stockout risk priced in dollars: expedite only when avoided expected loss beats expedite cost, under a budget — with supplier scorecards and what-if scenarios (storm, demand surge, supplier slip).</p>
-<div class="chips"><span class="chip gold">88 tests passed</span><span class="chip">Delay AUC 0.727 (synthetic)</span><span class="chip">Net +$7.6M vs expedite-all −$33.6M</span><span class="chip">Budget left unspent on purpose</span></div>
+<div class="chips"><span class="chip gold">96 tests passed</span><span class="chip">Delay AUC 0.727 (synthetic)</span><span class="chip">Net +$7.6M vs expedite-all −$33.6M</span><span class="chip">Budget left unspent on purpose</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — price delay + stockout risk, then decide</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;shipment lane SHA→LAX: supplier, carrier, weather, port congestion scored&quot;, &quot;&quot;], [&quot;delay probability 0.68 — drivers ranked in log-odds&quot;, &quot;warn&quot;], [&quot;inventory: 9 days of cover, stockout risk priced via normal loss function&quot;, &quot;bad&quot;], [&quot;expedite cost $4,200 vs avoided expected loss $11,800 → EXPEDITE&quot;, &quot;ok&quot;], [&quot;low-value shipment: expedite cost &gt; avoided loss → accept risk&quot;, &quot;warn&quot;], [&quot;plan respects budget; unspent budget is a feature, not a miss&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Delay AUC</b><span class="big">0.727</span><br><small>5,000 synthetic shipments</small></div><div class="kpi"><b>Precision@decile</b><span class="big">0.680</span><br><small>vs 0.342 base rate</small></div><div class="kpi"><b>Realised net</b><span class="big">+$7.6M</span><br><small>vs expedite-all −$33.6M (synthetic)</small></div></div>
@@ -1137,14 +1137,14 @@ revenue-leakage demo</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/supply-chain-delay-risk-engine.git
 cd supply-chain-delay-risk-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 88 tests
+python -m pytest -q   # 96 tests
 supply-chain-risk demo</code></div>
 </section>
 <section class="project reveal" id="churn-save" data-idx="28">
 <div class="projHead"><div><span class="num">Project 28 · FDE Business Systems</span><h2>Save the Accounts Worth Saving</h2><p class="projName">Customer Churn Save Playbook Engine</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/customer-churn-save-playbook-engine" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">B2B SaaS churn risk with explainable health drivers, then save-play selection under CSM capacity + discount budget to maximise expected retained ARR — with guardrails: no discount without a value plan, 15% cap, none while seriously delinquent.</p>
-<div class="chips"><span class="chip gold">79 tests passed</span><span class="chip">Churn AUC 0.830 (synthetic)</span><span class="chip">Precision@decile 0.823</span><span class="chip">Expected retained ARR $9.7M (synthetic plan)</span></div>
+<div class="chips"><span class="chip gold">87 tests passed</span><span class="chip">Churn AUC 0.830 (synthetic)</span><span class="chip">Precision@decile 0.823</span><span class="chip">Expected retained ARR $9.7M (synthetic plan)</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — score churn risk and allocate save plays</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;account health 34/100 — usage down, sponsor left, tickets rising&quot;, &quot;bad&quot;], [&quot;churn probability 0.71 with ranked drivers, not a black box&quot;, &quot;warn&quot;], [&quot;plays priced: integration fix vs exec review vs guardrailed discount&quot;, &quot;&quot;], [&quot;discount blocked: no value plan on file → training + success plan instead&quot;, &quot;warn&quot;], [&quot;selection under 3,600 CSM hours + discount budget, one play per account&quot;, &quot;ok&quot;], [&quot;expected retained ARR beats highest-ARR-first and random baselines&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Churn AUC</b><span class="big">0.830</span><br><small>3,000 synthetic accounts</small></div><div class="kpi"><b>Precision@decile</b><span class="big">0.823</span><br><small>vs 0.263 base rate</small></div><div class="kpi"><b>Calibration</b><span class="big">tight</span><br><small>predicted ≈ observed by quintile</small></div></div>
@@ -1152,14 +1152,14 @@ supply-chain-risk demo</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/customer-churn-save-playbook-engine.git
 cd customer-churn-save-playbook-engine &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 79 tests
+python -m pytest -q   # 87 tests
 churn-save demo</code></div>
 </section>
 <section class="project reveal" id="field-dispatch" data-idx="29">
 <div class="projHead"><div><span class="num">Project 29 · FDE Business Systems</span><h2>The Right Tech, With the Right Part</h2><p class="projName">Field Service Dispatch Optimizer</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/field-service-dispatch-optimizer" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Technician dispatch under skills, certifications, van parts, shifts, and SLA windows: cheapest-insertion construction plus relocate/swap/2-opt local search, unassigned-job diagnosis, and what-if analysis for adding a technician.</p>
-<div class="chips"><span class="chip gold">60 tests passed</span><span class="chip">SLA hit 74.6% vs 57.6% baseline (synthetic)</span><span class="chip">Late minutes 154 vs 952/day</span><span class="chip">Objective −63.8%</span></div>
+<div class="chips"><span class="chip gold">68 tests passed</span><span class="chip">SLA hit 74.6% vs 57.6% baseline (synthetic)</span><span class="chip">Late minutes 154 vs 952/day</span><span class="chip">Objective −63.8%</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — optimize one day of field service</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;36 jobs, 6 technicians — skills, certs, parts, SLA windows loaded&quot;, &quot;&quot;], [&quot;feasibility: skill + certification + parts + time window or no assignment&quot;, &quot;warn&quot;], [&quot;greedy cheapest-insertion builds routes, local search improves them&quot;, &quot;&quot;], [&quot;relocate / swap / 2-opt moves cut priority-weighted lateness&quot;, &quot;ok&quot;], [&quot;unassigned jobs get a named reason — never silently dropped&quot;, &quot;warn&quot;], [&quot;SLA hit rate +16.9 pts vs nearest-tech baseline (synthetic days)&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>SLA hit rate</b><span class="big">74.6%</span><br><small>vs 57.6% baseline, synthetic</small></div><div class="kpi"><b>Late minutes</b><span class="big">154/day</span><br><small>vs 952 baseline</small></div><div class="kpi"><b>Overtime</b><span class="big">52 min</span><br><small>vs 183 baseline</small></div></div>
@@ -1167,14 +1167,14 @@ churn-save demo</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/field-service-dispatch-optimizer.git
 cd field-service-dispatch-optimizer &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 60 tests
+python -m pytest -q   # 68 tests
 field-dispatch demo</code></div>
 </section>
 <section class="project reveal" id="migration-validator" data-idx="30">
 <div class="projHead"><div><span class="num">Project 30 · FDE Business Systems</span><h2>Cut Over Without the 2 A.M. Call</h2><p class="projName">Enterprise Data Migration Validator</p></div>
 <a class="repoBtn" href="https://github.com/shashank-builds-ai/enterprise-data-migration-validator" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
 <p class="sub">Customer onboarding / data-migration validation for FDE deployments: schema mapping with type coercion, referential-integrity and duplicate-entity detection, a cutover readiness gate (blocking vs warning), and ordered repair + rollback plans.</p>
-<div class="chips"><span class="chip gold">82 tests passed</span><span class="chip">Defect F1 0.987 (synthetic)</span><span class="chip">Readiness-gate accuracy 1.000</span><span class="chip">CI gate: --fail-if-not-ready</span></div>
+<div class="chips"><span class="chip gold">90 tests passed</span><span class="chip">Defect F1 0.987 (synthetic)</span><span class="chip">Readiness-gate accuracy 1.000</span><span class="chip">CI gate: --fail-if-not-ready</span></div>
 <div class="demo"><div class="demoBar"><span class="t">▶ Live demo — validate a messy customer extract</span><span class="sim">Browser simulation · synthetic sample data</span></div>
 <div class="simBar"><button class="btn gold simRun" data-steps='[[&quot;source extract: 200 rows, currency strings, Y/N bools, mixed date formats&quot;, &quot;&quot;], [&quot;coercion: &#x27;$1,200.00&#x27; → Decimal, emails/phones normalised&quot;, &quot;ok&quot;], [&quot;blocking: duplicate primary keys + broken foreign keys found&quot;, &quot;bad&quot;], [&quot;entity resolution: &#x27;Acme Inc&#x27; vs &#x27;ACME Incorporated&#x27; clustered&quot;, &quot;warn&quot;], [&quot;readiness score below gate → DO NOT CUT OVER, repair plan ordered&quot;, &quot;bad&quot;], [&quot;rollback plan generated before anyone touches production&quot;, &quot;ok&quot;]]'>Run simulation</button><button class="btn ghost simReset">Reset</button></div>
 <div class="kpis"><div class="kpi"><b>Defect precision</b><span class="big">1.000</span><br><small>343 injected defects, synthetic</small></div><div class="kpi"><b>Defect recall</b><span class="big">0.974</span><br><small>duplicate-entity recall 0.786</small></div><div class="kpi"><b>Readiness gate</b><span class="big">1.000</span><br><small>20 labelled scenarios</small></div></div>
@@ -1182,7 +1182,7 @@ field-dispatch demo</code></div>
 </div>
 <div class="runIt"><b>Run the real thing</b><br><code>git clone https://github.com/shashank-builds-ai/enterprise-data-migration-validator.git
 cd enterprise-data-migration-validator &amp;&amp; pip install -e ".[dev]" 2&gt;/dev/null || pip install pytest
-python -m pytest -q   # 82 tests
+python -m pytest -q   # 90 tests
 migration-validator demo</code></div>
 </section>
 <!-- NEW-CATEGORIES-END -->
